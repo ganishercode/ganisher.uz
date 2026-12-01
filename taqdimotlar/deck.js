@@ -104,7 +104,10 @@
   document.querySelectorAll('.vid').forEach(box => {
     const v = box.querySelector('video');
     const inp = box.querySelector('input[type=file]');
-    v.addEventListener('loadedmetadata', () => box.classList.add('ok'));
+    // video skriptdan oldin yuklanib bo'lgan bo'lishi mumkin — holatini darhol ham tekshiramiz
+    const ready = () => box.classList.add('ok');
+    ['loadedmetadata', 'loadeddata', 'canplay'].forEach(ev => v.addEventListener(ev, ready));
+    if (v.readyState >= 1) ready();
     if (inp) inp.addEventListener('change', () => {
       if (inp.files[0]) { v.src = URL.createObjectURL(inp.files[0]); v.load(); }
     });
