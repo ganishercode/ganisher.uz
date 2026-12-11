@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25z' fill='%230A0A0A' stroke='%23F5B83D' stroke-width='2.4'/%3E%3Ctext x='16' y='21.2' font-family='Arial,sans-serif' font-weight='800' font-size='13' text-anchor='middle' fill='%23F5B83D'%3EG%3C/text%3E%3C/svg%3E">
+<title>Milliy manfaatlardan kelib chiqqan holda umumbashariy muammolarga yondashish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1120; --ink2:#111c31; --ink3:#1a2742;
+  --paper:#f4eee2; --paper2:#e9e0cf;
+  --teal:#27b3a2; --teal2:#1b8075;
+  --amber:#f0a03a; --rose:#e2574c; --sky:#6aa6e0; --lilac:#a78bfa;
+  --muted:#93a1bb; --line:rgba(255,255,255,.12);
+  --fh:'Unbounded','Segoe UI',system-ui,sans-serif;
+  --fb:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#04070d;overflow:hidden;font-family:var(--fb);color:#eef2f8}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;overflow:hidden;border-radius:6px;background:var(--ink);visibility:hidden;opacity:0;transition:opacity .55s ease,visibility 0s linear .55s}
+.slide.active{visibility:visible;opacity:1;transition:opacity .55s ease}
+.slide.light{background:var(--paper);color:#1b2333}
+.slide.teal{background:linear-gradient(135deg,#0c3a3a,#0a1f2e 70%)}
+.pad{position:absolute;inset:0;padding:54px 72px 70px;display:flex;flex-direction:column;justify-content:center}
+
+/* girih naqsh */
+.girih{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Cpath d='M40 4 L49 31 L76 40 L49 49 L40 76 L31 49 L4 40 L31 31Z'/%3E%3Cpath d='M40 18 L56 24 L62 40 L56 56 L40 62 L24 56 L18 40 L24 24Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.light .girih{opacity:.09;filter:invert(1)}
+
+/* sarlavhalar */
+.kicker{font-family:var(--fh);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:2px;background:currentColor}
+.light .kicker{color:var(--teal2)}
+h1.t{font-family:var(--fh);font-weight:800;font-size:46px;line-height:1.12;letter-spacing:-.01em}
+h2.t{font-family:var(--fh);font-weight:700;font-size:37px;line-height:1.18;margin-bottom:30px;max-width:1080px}
+.hl{color:var(--amber)} .light .hl{color:#c4721b}
+.tl{color:var(--teal)}
+p.lead{font-size:21px;line-height:1.6;color:#c9d3e4;max-width:900px}
+.light p.lead{color:#3c4659}
+.src{position:absolute;left:72px;bottom:20px;font-size:12px;line-height:1.4;color:var(--muted);max-width:460px}
+.light .src{color:#7a7f8a}
+
+/* animatsiya */
+.a{opacity:0}
+.slide.active .a{animation:var(--an,up) .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 120ms + 150ms)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes blur{from{opacity:0;filter:blur(12px);transform:scale(1.04)}to{opacity:1;filter:none;transform:none}}
+
+/* kartalar */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;position:relative}
+.light .card{background:#fffaf0;border-color:#e2d6bf;box-shadow:0 10px 30px -18px rgba(60,40,0,.35)}
+.card h4{font-family:var(--fh);font-size:19px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.card p{font-size:16.5px;line-height:1.55;color:#c2ccdd}
+.light .card p{color:#475064}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;font-size:24px}
+.ic svg{width:26px;height:26px}
+.bg-amber{background:rgba(240,160,58,.16);color:var(--amber)}
+.bg-teal{background:rgba(39,179,162,.16);color:var(--teal)}
+.bg-rose{background:rgba(226,87,76,.16);color:var(--rose)}
+.bg-sky{background:rgba(106,166,224,.16);color:var(--sky)}
+.bg-lilac{background:rgba(167,139,250,.16);color:var(--lilac)}
+.num{font-family:var(--fh);font-weight:800;font-size:54px;line-height:1;color:var(--amber)}
+.light .num{color:#c4721b}
+.num small{font-size:24px;margin-left:4px}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:14px}
+ul.pts li{font-size:20.5px;line-height:1.5;padding-left:34px;position:relative;color:#d6deeb}
+.light ul.pts li{color:#2f384a}
+ul.pts li::before{content:"";position:absolute;left:4px;top:11px;width:12px;height:12px;border-radius:3px;background:var(--amber);transform:rotate(45deg)}
+.light ul.pts li::before{background:var(--teal2)}
+.quote{border-left:4px solid var(--amber);padding:6px 0 6px 24px;font-size:22px;line-height:1.55;font-style:italic;color:#e8edf5}
+.light .quote{color:#2a3244;border-color:var(--teal2)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+
+/* bo'lim slaydi */
+.section .big{position:absolute;right:-30px;bottom:-110px;font-family:var(--fh);font-weight:800;font-size:520px;line-height:1;color:rgba(255,255,255,.04)}
+.section .wrap{position:absolute;left:96px;top:50%;transform:translateY(-50%);max-width:820px}
+.section .rn{font-family:var(--fh);font-size:15px;letter-spacing:.3em;color:var(--teal);margin-bottom:22px;font-weight:700}
+.section h1.t{font-size:52px}
+.section .bar{height:4px;width:0;background:linear-gradient(90deg,var(--amber),var(--teal));margin-top:34px;border-radius:4px}
+.section.active .bar{animation:grow 1.2s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{width:260px}}
+.orbit{position:absolute;right:120px;top:50%;width:360px;height:360px;margin-top:-180px;border-radius:50%;border:1px dashed rgba(255,255,255,.16)}
+.orbit::after{content:"";position:absolute;inset:60px;border-radius:50%;border:1px dashed rgba(255,255,255,.1)}
+.orbit .dot{position:absolute;width:14px;height:14px;border-radius:50%;top:-7px;left:50%;margin-left:-7px;background:var(--amber);box-shadow:0 0 18px var(--amber)}
+.slide.active .orbit{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* titul */
+.title-globe{position:absolute;right:-120px;top:50%;width:640px;height:640px;margin-top:-320px}
+.title-globe svg{width:100%;height:100%}
+.slide.active .meridians{animation:spin 60s linear infinite;transform-origin:320px 320px}
+.title-wrap{position:absolute;left:90px;top:50%;transform:translateY(-50%);width:640px}
+.title-wrap h1{font-size:44px}
+.pill{display:inline-flex;gap:10px;align-items:center;font-size:14px;font-weight:700;color:var(--ink);background:var(--amber);padding:8px 16px;border-radius:999px;margin-bottom:26px;letter-spacing:.04em}
+
+/* reja */
+.plan{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.plan .it{display:flex;align-items:center;gap:26px;padding:20px 28px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.plan .it b{font-family:var(--fh);font-size:30px;color:var(--amber);width:56px}
+.plan .it span{font-size:21px;font-weight:600;line-height:1.4}
+.plan .it.test{border-style:dashed;background:transparent}
+.plan .it.test b{color:var(--teal);font-size:20px}
+
+/* venn */
+.venn{position:relative;width:520px;height:340px}
+.venn .c{position:absolute;top:20px;width:300px;height:300px;border-radius:50%;display:flex;align-items:center;padding:0 40px;font-family:var(--fh);font-weight:700;font-size:18px;line-height:1.35}
+.venn .c1{left:0;background:rgba(240,160,58,.22);border:2px solid var(--amber);justify-content:flex-start}
+.venn .c2{right:0;background:rgba(39,179,162,.22);border:2px solid var(--teal);justify-content:flex-end;text-align:right}
+.slide.active .venn .c1{animation:vin1 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+.slide.active .venn .c2{animation:vin2 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vin1{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
+@keyframes vin2{from{transform:translateX(90px);opacity:0}to{transform:none;opacity:1}}
+.venn .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:800;text-align:center;width:120px;color:#fff;line-height:1.35}
+
+/* jadval */
+table.tb{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:18px}
+table.tb th{text-align:left;font-family:var(--fh);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 18px;font-weight:700}
+table.tb td{background:rgba(255,255,255,.045);padding:19px 20px;line-height:1.45;color:#d5ddea;vertical-align:top}
+table.tb td:first-child{border-radius:12px 0 0 12px;font-weight:700;color:#fff;width:23%}
+table.tb td:last-child{border-radius:0 12px 12px 0}
+.light table.tb td{background:#fffaf0;color:#38414f}
+.light table.tb td:first-child{color:#1b2333}
+
+/* timeline */
+.tline{position:relative;margin-top:30px;height:390px}
+.tline svg{position:absolute;left:0;top:92px;width:100%;height:20px;overflow:visible}
+.tline .path{stroke:var(--amber);stroke-width:3;fill:none;stroke-dasharray:1200;stroke-dashoffset:1200}
+.slide.active .tline .path{animation:draw 2s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tline .ev{position:absolute;top:0;width:250px}
+.tline .ev .yr{font-family:var(--fh);font-weight:800;font-size:26px;color:var(--amber);height:62px}
+.tline .ev .yr small{display:block;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.05em;margin-top:4px;font-family:var(--fb)}
+.tline .ev .pt{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--amber);margin:20px 0 28px}
+.tline .ev p{font-size:16.5px;line-height:1.5;color:#c9d3e4}
+.tline .ev h5{font-size:16.5px;font-weight:800;margin-bottom:8px;color:#fff;line-height:1.35}
+
+/* Orol */
+.aral{position:relative;width:460px;height:460px}
+.aral svg{width:100%;height:100%}
+.aral .old{fill:rgba(106,166,224,.55);transform-origin:235px 235px}
+.slide.active .aral .old{animation:shrink 4.5s 1s ease-in-out forwards}
+@keyframes shrink{to{fill:rgba(106,166,224,.0)}}
+.aral .now{opacity:0}
+.slide.active .aral .now{animation:fade 1.5s 4s forwards}
+.aral .sand{fill:rgba(240,160,58,0)}
+.slide.active .aral .sand{animation:sand 3.5s 2s forwards}
+@keyframes sand{to{fill:rgba(240,160,58,.18)}}
+.legend{display:flex;gap:20px;font-size:14px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+
+/* video */
+.vbox{position:relative;width:860px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);border:1px solid var(--line)}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#1d3b52,#070d18);cursor:pointer}
+.vbox .ph .play{width:96px;height:96px;border-radius:50%;background:var(--rose);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(226,87,76,.18);transition:transform .2s}
+.vbox .ph:hover .play{transform:scale(1.08)}
+.vbox .ph .play::after{content:"";border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.vbox .ph span{font-size:17px;color:#cfd8e6}
+.vmeta{display:flex;justify-content:space-between;align-items:center;width:860px;margin-top:16px;font-size:15px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-family:var(--fb)}
+.btn:hover{background:rgba(255,255,255,.15)}
+
+/* test */
+.quiz .qn{font-family:var(--fh);font-size:15px;color:var(--teal);letter-spacing:.18em;font-weight:700;margin-bottom:16px}
+.quiz h2.t{font-size:32px;margin-bottom:34px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt{display:flex;align-items:center;gap:18px;padding:24px 24px;border-radius:16px;background:rgba(255,255,255,.05);border:2px solid var(--line);font-size:20px;line-height:1.4;cursor:pointer;transition:transform .15s,border-color .2s,background .2s;text-align:left;color:#e7edf6;font-family:var(--fb)}
+.opt:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+.opt .l{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-family:var(--fh);font-weight:700;font-size:16px}
+.opt.ok{border-color:var(--teal);background:rgba(39,179,162,.16)}
+.opt.ok .l{background:var(--teal);color:#05201c}
+.opt.bad{border-color:var(--rose);background:rgba(226,87,76,.14);animation:shake .4s}
+.opt.bad .l{background:var(--rose)}
+.quiz.done .opt{cursor:default}
+.quiz.done .opt:not(.ok):not(.bad){filter:grayscale(1) brightness(.55)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.expl{margin-top:24px;padding:18px 22px;border-radius:14px;background:rgba(240,160,58,.1);border:1px solid rgba(240,160,58,.35);font-size:18px;line-height:1.5;color:#f3dcb8;display:none}
+.quiz.done .expl{display:block;animation:up .5s both}
+.score{position:absolute;right:72px;top:58px;font-family:var(--fh);font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;background:rgba(39,179,162,.15);color:var(--teal);letter-spacing:.06em}
+.final{display:none;margin-top:20px;padding:18px 22px;border-radius:16px;background:linear-gradient(90deg,rgba(39,179,162,.2),rgba(240,160,58,.15));font-size:18px;font-weight:700}
+.final.show{display:block;animation:pop .6s both}
+
+/* boshqaruv */
+#ui{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:10;opacity:.25;transition:opacity .3s}
+#ui:hover,body.touch #ui{opacity:1}
+#ui button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(10,17,32,.85);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+#ui button:hover{background:#1e2c48}
+#counter{font-family:var(--fh);font-size:14px;font-weight:700;min-width:84px;text-align:center;background:rgba(10,17,32,.85);padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18)}
+#progress{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--amber),var(--teal));z-index:11;transition:width .5s ease}
+.pg{position:absolute;right:28px;bottom:22px;font-family:var(--fh);font-size:13px;font-weight:700;color:var(--muted)}
+.light .pg{color:#9a917f}
+
+.ref{font-size:.66em;color:var(--amber);font-weight:800;vertical-align:super;line-height:0;margin-left:2px;font-family:var(--fb);font-style:normal;white-space:nowrap}
+.light .ref{color:#b8620f}
+.bib{column-count:2;column-gap:30px;column-fill:auto;height:590px;font-size:11.4px;line-height:1.36;color:#38414f}
+.bib p{break-inside:avoid;margin-bottom:4px}
+.bib b{color:#b8620f}
+.bib h6{font-family:var(--fh);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#1b8075;margin:6px 0 5px;break-after:avoid}
+
+/* ===================== EDITORIAL DIZAYN (navy + krem) ===================== */
+:root{
+  --ink:#283a63; --ink2:#22325a; --ink3:#1c2a4c;
+  --paper:#ebe7dc; --paper2:#ddd7c8;
+  --amber:#e9cf98; --teal:#b9c9e6; --teal2:#283a63;
+  --rose:#e3a08f; --sky:#b9d2ee; --lilac:#cbbfe8;
+  --muted:#a9b4cc; --line:rgba(235,231,220,.22);
+  --fh:'Anton','Bebas Neue','Impact',sans-serif;
+  --fb:'Archivo','Manrope','Segoe UI',system-ui,sans-serif;
+}
+html,body{background:#121a30}
+.slide{border-radius:0;background:var(--ink)}
+.slide.teal{background:var(--ink2)}
+.slide.light{background:var(--paper);color:var(--ink)}
+.girih{display:none}
+
+/* qog'oz teksturasi */
+.grain{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.light .grain{opacity:.35;mix-blend-mode:multiply}
+.slide>*:not(.grain):not(.bgphoto){z-index:1}
+.slide>.pad,.slide>.wrap,.slide>.title-wrap{z-index:2}
+
+/* yuqori va pastki jurnal satrlari */
+.mast{position:absolute;left:56px;right:56px;top:26px;display:flex;justify-content:space-between;font-family:var(--fb);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(235,231,220,.75);z-index:3}
+.foot{position:absolute;left:56px;right:56px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;font-size:10.5px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:rgba(235,231,220,.7);z-index:3}
+.foot b{display:block;font-weight:800;color:rgba(235,231,220,.95)}
+.light .mast,.light .foot{color:rgba(40,58,99,.7)}
+.light .foot b{color:var(--ink)}
+.pg{display:none}
+.src{display:none}
+
+/* yulduzchalar (4 qirrali) */
+.spark{position:absolute;width:14px;height:14px;z-index:1;pointer-events:none;color:var(--paper)}
+.spark svg{width:100%;height:100%}
+.slide.active .spark{animation:twinkle 3.2s var(--sd,0s) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.light .spark{display:none}
+
+/* tipografiya */
+.kicker{font-family:var(--fb);font-size:12px;letter-spacing:.24em;color:var(--amber);font-weight:800}
+.kicker::before{height:1px;width:40px}
+.light .kicker{color:var(--ink)}
+.slide.active .kicker::before{animation:kline 1s .2s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes kline{from{transform:scaleX(0)}to{transform:none}}
+h1.t,h2.t{font-family:var(--fh);font-weight:400;text-transform:uppercase;letter-spacing:.005em;color:var(--paper)}
+.light h1.t,.light h2.t{color:var(--ink)}
+h1.t{font-size:62px;line-height:.98}
+h2.t{font-size:50px;line-height:1;margin-bottom:28px}
+.hl{color:var(--amber)}
+.light .hl{color:#9a6d22}
+p.lead{font-size:19px;color:rgba(235,231,220,.85)}
+.light p.lead{color:#3a4766}
+
+/* sarlavha niqob ostidan ko'tariladi */
+.slide.active h1.t.a,.slide.active h2.t.a{animation:rise 1s calc(var(--d,0) * 120ms + 200ms) cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(40px)}to{opacity:1;clip-path:inset(0 0 -10% 0);transform:none}}
+
+/* kartalar: tekis, bosma uslub */
+.card{border-radius:4px;background:rgba(235,231,220,.05);border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .4s}
+.card:hover{transform:translateY(-4px);background:rgba(235,231,220,.1)}
+.card h4{font-family:var(--fb);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:16.5px}
+.card p{color:rgba(235,231,220,.8)}
+.light .card{background:rgba(255,255,255,.35);border-color:rgba(40,58,99,.25);box-shadow:none}
+.light .card:hover{background:rgba(255,255,255,.65)}
+.light .card p{color:#3a4766}
+.num{font-family:var(--fh);font-weight:400;color:var(--paper);letter-spacing:.01em}
+.light .num{color:var(--ink)}
+.num small{font-family:var(--fb);font-weight:800;font-size:18px;letter-spacing:.04em}
+.tag{border-radius:2px;font-size:11px;letter-spacing:.14em;background:rgba(235,231,220,.12);color:rgba(235,231,220,.85)}
+.quote{border-left:2px solid var(--amber);font-style:normal}
+.light .quote{border-color:var(--ink);color:var(--ink)}
+ul.pts li::before{border-radius:0;width:9px;height:9px;top:12px;background:var(--amber)}
+.light ul.pts li::before{background:var(--ink)}
+.slide.active ul.pts li.a::before{animation:bulletIn .7s calc(var(--d,0) * 120ms + 350ms) cubic-bezier(.2,.8,.2,1) both}
+@keyframes bulletIn{from{transform:rotate(-135deg) scale(0)}to{transform:rotate(45deg) scale(1)}}
+.ref{color:var(--amber)}
+.light .ref{color:#9a6d22}
+
+/* ikonkalar: to'rtburchak chiziqli ramka, chizilib chiqadi */
+.ic{width:50px;height:50px;border-radius:2px;background:none!important;border:1px solid currentColor;color:var(--paper)!important;position:relative}
+.light .ic{color:var(--ink)!important}
+.ic svg{width:28px;height:28px;overflow:visible}
+.ic svg>*{stroke-dasharray:1;stroke-dashoffset:0}
+.slide.active .ic svg>*:not(.acc){animation:drawIc 1.4s calc(var(--d,0) * 120ms + 450ms) cubic-bezier(.65,0,.35,1) both}
+.slide.active .ic svg .acc{animation:accIn .6s calc(var(--d,0) * 120ms + 1500ms) cubic-bezier(.2,.8,.2,1) both}
+.ic svg .acc{transform-box:fill-box;transform-origin:center}
+@keyframes drawIc{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes accIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.card:hover .ic{background:var(--paper)!important;color:var(--ink)!important;transition:background .3s,color .3s}
+.light .card:hover .ic{background:var(--ink)!important;color:var(--paper)!important}
+
+/* reja */
+.plan .it{border-radius:0;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 6px;transition:transform .35s}
+.plan .it:hover{transform:translateX(10px)}
+.plan .it b{font-family:var(--fh);font-weight:400;font-size:40px;color:var(--amber)}
+.plan .it.test{border-bottom-style:dashed}
+.plan .it.test b{font-size:24px;color:var(--teal)}
+
+/* jadval */
+table.tb td{background:rgba(235,231,220,.06);border-radius:0!important}
+table.tb th{font-family:var(--fb);font-size:11px;letter-spacing:.18em;color:var(--amber)}
+table.tb tr.a:hover td{background:rgba(235,231,220,.12)}
+
+/* test */
+.quiz .qn{font-family:var(--fb);font-weight:800;color:var(--amber)}
+.opt{border-radius:4px;border-width:1px;background:rgba(235,231,220,.05)}
+.opt .l{border-radius:2px;font-family:var(--fh);font-weight:400;font-size:20px}
+.opt:hover .l{background:var(--paper);color:var(--ink)}
+.opt.ok{border-color:#9fd8b8;background:rgba(159,216,184,.14)}
+.opt.ok .l{background:#9fd8b8;color:#10261a}
+.opt.bad{border-color:var(--rose);background:rgba(227,160,143,.12)}
+.score{border-radius:2px;background:rgba(235,231,220,.12);color:var(--paper);font-family:var(--fb);top:56px}
+.expl{border-radius:4px;background:rgba(233,207,152,.1);border-color:rgba(233,207,152,.4);color:var(--paper)}
+.final{border-radius:4px;background:var(--paper);color:var(--ink)}
+
+/* bo'lim slaydlari: chapda katta matn, o'ngda oq-qora foto */
+.section .orbit,.section .big{display:none}
+.section .wrap{left:72px;max-width:600px}
+.section h1.t{font-size:74px;line-height:.95}
+.section .rn{font-family:var(--fb);color:var(--amber);font-size:12px;letter-spacing:.28em}
+.section .bar{height:2px;background:var(--paper)}
+.section.active .bar{animation:grow 1.2s .6s cubic-bezier(.2,.8,.2,1) forwards}
+.photo{position:absolute;right:72px;top:96px;bottom:96px;width:420px;overflow:hidden;z-index:1;background:#0b1020}
+.photo i{position:absolute;inset:0;background:none center/cover no-repeat;filter:grayscale(1) contrast(1.1)}
+.photo.p2 i{background-position:30% 40%}
+.photo.p3 i{background-position:70% 60%}
+.photo.p4 i{background-position:50% 30%}
+.slide.active .photo{animation:photoIn 1.3s .25s cubic-bezier(.77,0,.18,1) both}
+.slide.active .photo i{animation:kenburns 14s 0s ease-out both}
+@keyframes photoIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes kenburns{from{transform:scale(1.25)}to{transform:scale(1.02)}}
+.photo .thumb{position:absolute;left:-1px;bottom:-1px;width:120px;height:90px;border:6px solid var(--ink);background:none 80% 30%/600px auto;filter:grayscale(1)}
+
+/* Yer foni: titul va yakuniy slayd */
+.bgphoto{position:absolute;inset:0;z-index:0;overflow:hidden}
+.bgphoto i{position:absolute;inset:0;background:none center 60%/cover no-repeat}
+.bgphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,26,48,.55) 0%,rgba(18,26,48,.05) 38%,rgba(18,26,48,.15) 62%,rgba(18,26,48,.85) 100%)}
+.slide.active .bgphoto i{animation:bgZoom 18s ease-out both}
+@keyframes bgZoom{from{transform:scale(1.18) translateY(2%)}to{transform:scale(1.02)}}
+.slide.cover .title-globe{display:none}
+.slide.cover .title-wrap{left:56px;right:56px;width:auto;top:auto;bottom:70px;transform:none}
+.slide.cover .title-wrap h1{font-size:76px;line-height:.92;max-width:1100px;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.slide.cover .pill{border-radius:2px;background:var(--paper);color:var(--ink);font-size:11px;letter-spacing:.2em}
+.slide.cover .lead{color:rgba(235,231,220,.9)}
+.slide.cover .wrap{left:56px;top:auto;bottom:80px;transform:none}
+.slide.cover .wrap h1.t{font-size:120px!important;line-height:.9}
+
+/* boshqaruv */
+#ui button,#counter{border-radius:2px;background:rgba(18,26,48,.7);border-color:rgba(235,231,220,.25)}
+#ui button:hover{background:var(--paper);color:var(--ink)}
+#counter{font-family:var(--fb);font-weight:800}
+#progress{height:3px;background:var(--paper)}
+
+/* ===== PEREXODLAR: parda (wipe) ===== */
+.slide{transition:none!important;transform:none;filter:none}
+.slide.active{visibility:visible;opacity:1;z-index:2}
+.slide.leaving{visibility:visible;opacity:1;z-index:1;animation:leaveOut .9s cubic-bezier(.77,0,.18,1) both}
+.slide.active.entering{animation:var(--enter,wipeL) .9s cubic-bezier(.77,0,.18,1) both}
+@keyframes wipeL{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes leaveOut{from{transform:none;filter:brightness(1)}to{transform:translateX(var(--lx,-8%)) scale(.96);filter:brightness(.55)}}
+#curtain{position:absolute;top:0;bottom:0;width:10px;background:var(--amber);z-index:5;pointer-events:none;opacity:0}
+#curtain.go{animation:var(--cur,curL) .9s cubic-bezier(.77,0,.18,1) both}
+@keyframes curL{0%{left:100%;opacity:1}100%{left:-10px;opacity:1}}
+@keyframes curR{0%{left:-10px;opacity:1}100%{left:100%;opacity:1}}
+
+/* zich slaydlar uchun tuzatish */
+.plan{gap:2px}.plan .it{padding:12px 6px}.plan .it b{font-size:34px;line-height:1}.plan .it span{line-height:1.3}
+.vbox{width:780px}.vmeta{width:780px}
+.slide.bibs .mast,.slide.bibs .foot{display:none}
+.slide.bibs .pad{padding-top:56px!important}
+.slide.bibs .bib{height:560px}
+.slide.cover .title-wrap{bottom:88px}
+/* 3D ikonkalar (Codex) */
+.ic.ic3d{width:72px;height:72px;border:0;border-radius:0;margin:-6px 0 12px -6px;background:none!important;perspective:400px}
+.ic.ic3d img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 12px rgba(10,16,34,.35));transform-style:preserve-3d;will-change:transform}
+.light .ic.ic3d img{filter:drop-shadow(0 10px 12px rgba(40,58,99,.28))}
+.slide.active .ic.ic3d img{animation:ic3dIn 1s calc(var(--d,0) * 120ms + 350ms) cubic-bezier(.34,1.56,.64,1) both,ic3dFloat 4.5s calc(var(--d,0) * 120ms + 1400ms) ease-in-out infinite}
+@keyframes ic3dIn{from{opacity:0;transform:translateY(24px) rotateY(-80deg) scale(.5)}to{opacity:1;transform:none}}
+@keyframes ic3dFloat{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-6px) rotateY(12deg)}}
+.card:hover .ic.ic3d{background:none!important}
+.card:hover .ic.ic3d img{animation:ic3dSpin 1.1s cubic-bezier(.34,1.3,.64,1) both}
+@keyframes ic3dSpin{from{transform:rotateY(0) scale(1)}50%{transform:rotateY(180deg) scale(1.12)}to{transform:rotateY(360deg) scale(1.08) translateY(-4px)}}
+
+/* ===================== REWORK-2026: moslashuv, o'tishlar, video, rasmlar ===================== */
+html,body{transition:background-color .7s ease}
+#stage{will-change:auto}
+/* boshqaruv paneli katta ekranda ham ko'rinadigan o'lchamda */
+#ui{height:auto;bottom:clamp(8px,1.4vmin,24px);gap:clamp(8px,.9vmin,16px)}
+#ui button{width:clamp(40px,3.6vmin,68px);height:clamp(40px,3.6vmin,68px);font-size:clamp(18px,1.7vmin,30px)}
+#counter{font-size:clamp(14px,1.3vmin,22px);min-width:clamp(84px,7.5vmin,150px);padding:clamp(10px,.9vmin,16px) clamp(14px,1.2vmin,22px)}
+#progress{height:clamp(3px,.35vmin,6px)}
+#rotate{display:none}
+@media (orientation:portrait) and (max-width:760px){
+  #rotate{display:block;position:fixed;left:12px;right:12px;top:12px;z-index:20;padding:10px 14px;border-radius:4px;background:rgba(18,26,48,.92);border:1px solid rgba(235,231,220,.3);color:#ebe7dc;font:700 13px/1.35 Archivo,sans-serif;text-align:center}
+}
+
+/* yangi rasmlar (Codex) — har bo'lim o'z rasmi bilan; topilmasa eski rasm ko'rinadi */
+.photo i{filter:saturate(.85) contrast(1.05)}
+.bgphoto i{background-size:cover!important}
+
+/* ---- slaydlar o'rtasidagi o'tishlar: har xil ---- */
+.slide.active.entering{animation:none}
+.slide.entering.tr-wipe{animation:var(--enter,wipeL) .9s cubic-bezier(.77,0,.18,1) both}
+.slide.entering.tr-iris{animation:trIris 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes trIris{from{clip-path:circle(0% at var(--ox,50%) var(--oy,50%))}to{clip-path:circle(150% at var(--ox,50%) var(--oy,50%))}}
+.slide.entering.tr-zoom{animation:trZoom .95s cubic-bezier(.16,1,.3,1) both}
+@keyframes trZoom{from{opacity:0;transform:scale(1.16);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.slide.leaving.tr-zoom{animation:lvZoom .95s cubic-bezier(.16,1,.3,1) both}
+@keyframes lvZoom{to{opacity:0;transform:scale(.9)}}
+.slide.entering.tr-push{animation:trPush .85s cubic-bezier(.77,0,.18,1) both}
+@keyframes trPush{from{transform:translateY(var(--py,100%))}to{transform:none}}
+.slide.leaving.tr-push{animation:lvPush .85s cubic-bezier(.77,0,.18,1) both}
+@keyframes lvPush{to{transform:translateY(var(--pyo,-30%));filter:brightness(.45)}}
+.slide.entering.tr-flip{animation:trFlip 1s cubic-bezier(.2,.8,.2,1) both;transform-origin:var(--fo,left) center}
+@keyframes trFlip{from{opacity:0;transform:perspective(1800px) rotateY(var(--fr,-70deg))}to{opacity:1;transform:none}}
+.slide.entering.tr-split{animation:trSplit .9s cubic-bezier(.77,0,.18,1) both}
+@keyframes trSplit{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0)}}
+.slide.entering.tr-diag{animation:trDiag .95s cubic-bezier(.77,0,.18,1) both}
+@keyframes trDiag{from{clip-path:polygon(0 0,0 0,0 0)}to{clip-path:polygon(0 0,210% 0,0 210%)}}
+.slide.entering.tr-blinds{animation:trBlinds 1s cubic-bezier(.77,0,.18,1) both}
+@keyframes trBlinds{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.slide.entering.tr-fade{animation:trFade .8s ease both}
+@keyframes trFade{from{opacity:0}to{opacity:1}}
+
+/* ---- elementlarning kirishi: slaydga qarab har xil uslub ---- */
+@keyframes flipX{from{opacity:0;transform:perspective(700px) rotateX(-75deg);transform-origin:50% 0}to{opacity:1;transform:none}}
+@keyframes skewIn{from{opacity:0;transform:translateX(-46px) skewX(-10deg)}to{opacity:1;transform:none}}
+@keyframes clipL{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 -5% 0 0)}}
+@keyframes clipR{from{opacity:1;clip-path:inset(0 0 0 100%)}to{opacity:1;clip-path:inset(0 0 0 -5%)}}
+@keyframes zoomOut{from{opacity:0;transform:scale(1.28)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-36px)}to{opacity:1;transform:none}}
+@keyframes tiltL{from{opacity:0;transform:translateX(-34px) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes tiltR{from{opacity:0;transform:translateX(34px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes swing{from{opacity:0;transform:perspective(700px) rotateY(65deg);transform-origin:0 50%}to{opacity:1;transform:none}}
+@keyframes riseBlur{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* sarlavhalar ham turlicha chiqadi */
+.slide.active[data-h="1"] h1.t.a,.slide.active[data-h="1"] h2.t.a{animation-name:headClip}
+.slide.active[data-h="2"] h1.t.a,.slide.active[data-h="2"] h2.t.a{animation-name:headTrack}
+@keyframes headClip{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 -3% -10% 0)}}
+@keyframes headTrack{from{opacity:0;letter-spacing:.22em;filter:blur(6px)}to{opacity:1;letter-spacing:.005em;filter:none}}
+
+/* ---- video ---- */
+.vbox .vnote{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px;text-align:center;background:radial-gradient(circle at 50% 40%,#2a3d66,#121a30);color:#ebe7dc;font-size:17px;line-height:1.5}
+.vbox .vnote b{font-family:var(--fh);font-weight:400;font-size:26px;letter-spacing:.02em;text-transform:uppercase}
+.vbox .vnote .btn{font-size:15px;padding:12px 20px;background:var(--paper);color:var(--ink);border-color:transparent}
+.vbox .ph .play{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(227,160,143,.5)}50%{box-shadow:0 0 0 22px rgba(227,160,143,0)}}
+.vbox .loading{position:absolute;inset:0;display:grid;place-items:center;background:#000;color:#ebe7dc;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+
+
+/* LOCALVIDEO: video taqdimot ichida (internetsiz) */
+.vbox video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.vbox .ph{background:linear-gradient(180deg,rgba(18,26,48,.25),rgba(18,26,48,.75)),var(--poster,none) center/cover no-repeat,radial-gradient(circle at 50% 40%,#1d3b52,#070d18)}
+.vbox .ph span{color:#ebe7dc;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+/* ---- test: klaviatura bilan ham (A–D) ---- */
+.opt:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.quiz .hintk{position:absolute;left:72px;bottom:58px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,231,220,.55)}
+
+/* ---- chop etish / PDF: har slayd alohida sahifa ---- */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+  #viewport{position:static!important;display:block!important}
+  #stage{zoom:1!important;transform:none!important;width:1280px!important;height:auto!important}
+  .slide{position:relative!important;visibility:visible!important;opacity:1!important;width:1280px;height:720px;break-after:page;page-break-after:always;animation:none!important;clip-path:none!important;transform:none!important;filter:none!important}
+  .slide *{animation:none!important;transition:none!important}
+  .a{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}
+  #ui,#progress,#curtain,#rotate,.spark{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="rotate">↻ Qulay ko‘rish uchun telefonni yotqizing</div>
+<div id="viewport"><div id="stage"><div id="curtain"></div>
+
+<!-- 1. TITUL -->
+<section class="slide cover" data-img="01_cover">
+  <div class="girih"></div>
+  <div class="title-globe a" style="--an:blur;--d:1">
+    <svg viewBox="0 0 640 640">
+      <defs>
+        <radialGradient id="gg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#1f5d73"/><stop offset=".6" stop-color="#0f2a44"/><stop offset="1" stop-color="#0a1120"/></radialGradient>
+        <clipPath id="gc"><circle cx="320" cy="320" r="250"/></clipPath>
+      </defs>
+      <circle cx="320" cy="320" r="290" fill="none" stroke="rgba(240,160,58,.25)" stroke-dasharray="3 9"/>
+      <circle cx="320" cy="320" r="250" fill="url(#gg)"/>
+      <g clip-path="url(#gc)" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2">
+        <ellipse cx="320" cy="320" rx="250" ry="90"/><ellipse cx="320" cy="320" rx="250" ry="180"/>
+        <line x1="70" y1="320" x2="570" y2="320"/>
+        <g class="meridians"><ellipse cx="320" cy="320" rx="60" ry="250"/><ellipse cx="320" cy="320" rx="140" ry="250"/><ellipse cx="320" cy="320" rx="210" ry="250"/><line x1="320" y1="70" x2="320" y2="570"/></g>
+      </g>
+      <circle cx="372" cy="262" r="9" fill="#f0a03a"/>
+      <circle cx="372" cy="262" r="9" fill="none" stroke="#f0a03a" stroke-width="2"><animate attributeName="r" values="9;30;9" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+  <div class="title-wrap">
+    <div class="pill a" style="--d:0">TAQDIMOT</div>
+    <h1 class="t a" style="--d:1">Milliy manfaatlardan kelib chiqqan holda <span class="hl">umumbashariy muammolarga</span> yondashish</h1>
+    <p class="lead a" style="--d:3;margin-top:28px;font-size:18px">Globallashuv sharoitida O‘zbekistonning tashqi siyosati, ekologik va xavfsizlik tashabbuslari</p>
+  </div>
+</section>
+
+<!-- 2. REJA -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">Reja</div>
+    <h2 class="t a" style="--d:1">Mavzu rejasi</h2>
+    <div class="plan">
+      <div class="it a" style="--an:left;--d:2"><b>01</b><span>Milliy manfaat va umumbashariy muammolar: tushuncha va mohiyat</span></div>
+      <div class="it a" style="--an:left;--d:3"><b>02</b><span>Global muammolar tasnifi va ularning O‘zbekistonga ta’siri</span></div>
+      <div class="it a" style="--an:left;--d:4"><b>03</b><span>O‘zbekistonning umumbashariy muammolarni hal etishdagi tashabbuslari</span></div>
+      <div class="it a" style="--an:left;--d:5"><b>04</b><span>Milliy manfaat va global hamkorlik uyg‘unligi: tamoyillar va istiqbollar</span></div>
+      <div class="it test a" style="--an:left;--d:6"><b>TEST</b><span>Barcha rejalar bo‘yicha 8 ta savol — taqdimot oxirida</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DOLZARBLIK -->
+<section class="slide light">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">Kirish</div>
+    <h2 class="t a" style="--d:1">Nega bu mavzu bugun dolzarb?</h2>
+    <div class="grid g3">
+      <div class="card a" style="--an:pop;--d:2"><div class="num">+<span class="count" data-to="1.55" data-dec="2">0</span><small>°C</small></div><h4 style="margin-top:12px">Iqlim isishi</h4><p>2024-yil — kuzatuvlar tarixidagi eng issiq yil: o‘rtacha harorat sanoatgacha bo‘lgan davrdan 1,55 °C yuqori<span class="ref">[10]</span></p></div>
+      <div class="card a" style="--an:pop;--d:3"><div class="num"><span class="count" data-to="7">0</span><small>mlrd m³</small></div><h4 style="margin-top:12px">Suv taqchilligi</h4><p>2030-yilga borib O‘zbekistonda yiliga shuncha suv yetishmasligi prognoz qilinmoqda — hozirgi hajmning 25 %<span class="ref">[31]</span></p></div>
+      <div class="card a" style="--an:pop;--d:4"><div class="num">≈<span class="count" data-to="90">0</span><small>%</small></div><h4 style="margin-top:12px">Orol fojiasi</h4><p>Bir paytlar dunyodagi 4-yirik ko‘lning shuncha qismi qurib, o‘rnida yangi cho‘l paydo bo‘ldi<span class="ref">[25]</span></p></div>
+    </div>
+    <div class="quote a" style="--d:6;margin-top:28px;font-size:20px">Asosiy savol: milliy manfaatdan voz kechmasdan butun insoniyat oldidagi muammolarni hal etishga qanday hissa qo‘shish mumkin?</div>
+  </div>
+</section>
+
+<!-- 4. 1-BO'LIM -->
+<section class="slide section" data-img="02_milliy">
+  <div class="girih"></div>
+  <div class="big">1</div>
+  <div class="orbit"><div class="dot"></div></div>
+  <div class="wrap">
+    <div class="rn a">1-REJA</div>
+    <h1 class="t a" style="--d:1">Milliy manfaat va umumbashariy muammolar: <span class="hl">tushuncha va mohiyat</span></h1>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- 5. MILLIY MANFAAT -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">1-reja · Tushuncha</div>
+    <h2 class="t a" style="--d:1">«Milliy manfaat» nima?</h2>
+    <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:40px;align-items:start">
+      <div>
+        <p class="lead a" style="--d:2;font-size:20px">Milliy manfaat — davlat va xalqning mavjudligi, xavfsizligi, barqaror rivojlanishi hamda farovonligini ta’minlashga qaratilgan <span class="hl">ustuvor ehtiyoj va maqsadlar majmui</span>.</p>
+        <div class="quote a" style="--d:4;margin-top:24px;font-size:17px">«O‘zbekiston Respublikasi davlatning, xalqning oliy manfaatlaridan, uning farovonligi va xavfsizligidan kelib chiqqan holda ittifoqlar tuzishi, hamdo‘stliklarga va boshqa davlatlararo tuzilmalarga kirishi hamda ulardan chiqishi mumkin.»<br><span style="font-size:13.5px;font-style:normal;color:var(--muted)">— Konstitutsiya, 18-modda<span class="ref">[1]</span></span></div>
+      </div>
+      <ul class="pts">
+        <li class="a" style="--an:right;--d:3"><b>Barqaror</b> — vaqt o‘tishi bilan mohiyati o‘zgarmaydi (mustaqillik, hududiy yaxlitlik)</li>
+        <li class="a" style="--an:right;--d:4"><b>Ustuvor</b> — boshqa maqsadlardan oldin turadi</li>
+        <li class="a" style="--an:right;--d:5"><b>Umummilliy</b> — ayrim guruh emas, butun xalq manfaatini ifoda etadi</li>
+        <li class="a" style="--an:right;--d:6"><b>Ochiq</b> — boshqa davlatlar manfaatini inkor etmaydi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TARKIBI -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">1-reja · Tarkib</div>
+    <h2 class="t a" style="--d:1">Milliy manfaatlarning asosiy yo‘nalishlari</h2>
+    <div class="grid g5">
+      <div class="card a" style="--an:pop;--d:2"><div class="ic ic3d bg-amber"><img src="icons/siyosiy.webp" alt="" draggable="false"></div><h4>Siyosiy</h4><p>Mustaqillik, suverenitet, konstitutsiyaviy tuzum</p></div>
+      <div class="card a" style="--an:pop;--d:3"><div class="ic ic3d bg-teal"><img src="icons/iqtisodiy.webp" alt="" draggable="false"></div><h4>Iqtisodiy</h4><p>Barqaror o‘sish, investitsiya, tashqi savdo</p></div>
+      <div class="card a" style="--an:pop;--d:4"><div class="ic ic3d bg-sky"><img src="icons/xavfsizlik.webp" alt="" draggable="false"></div><h4>Xavfsizlik</h4><p>Chegaralar daxlsizligi, tinchlik va barqarorlik</p></div>
+      <div class="card a" style="--an:pop;--d:5"><div class="ic ic3d bg-lilac"><img src="icons/manaviy.webp" alt="" draggable="false"></div><h4>Ijtimoiy-ma’naviy</h4><p>Ta’lim, sog‘liq, milliy qadriyatlar</p></div>
+      <div class="card a" style="--an:pop;--d:6"><div class="ic ic3d bg-rose"><img src="icons/ekologik.webp" alt="" draggable="false"></div><h4>Ekologik</h4><p>Suv, yer, toza havo, iqlimga moslashish</p></div>
+    </div>
+    <div class="card a" style="--d:8;margin-top:24px;display:flex;gap:22px;align-items:center">
+      <div class="tag" style="flex:none">Konstitutsiya, 49-modda<span class="ref">[1]</span></div>
+      <p style="font-size:16.5px">Ekologik manfaat konstitutsiyaviy darajaga ko‘tarilgan: davlat «Orolbo‘yi mintaqasining ekologik tizimini muhofaza qilish hamda tiklash, mintaqani ijtimoiy va iqtisodiy jihatdan rivojlantirish yuzasidan choralar ko‘radi».</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. GLOBAL MUAMMO -->
+<section class="slide light">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">1-reja · Tushuncha</div>
+    <h2 class="t a" style="--d:1">Umumbashariy (global) muammolar va ularning belgilari</h2>
+    <p class="lead a" style="--d:2;margin-bottom:24px">Global muammolar — butun insoniyat hayoti va taraqqiyotiga tahdid soladigan, alohida davlat kuchi bilan hal etib bo‘lmaydigan muammolar.</p>
+    <div class="grid g4">
+      <div class="card a" style="--d:3"><div class="num" style="font-size:38px">01</div><h4 style="margin-top:12px">Sayyoraviy ko‘lam</h4><p>Barcha mintaqa va xalqlarga ta’sir qiladi</p></div>
+      <div class="card a" style="--d:4"><div class="num" style="font-size:38px">02</div><h4 style="margin-top:12px">Hayotiy xavf</h4><p>Insoniyat mavjudligiga tahdid soladi</p></div>
+      <div class="card a" style="--d:5"><div class="num" style="font-size:38px">03</div><h4 style="margin-top:12px">Kechiktirib bo‘lmaslik</h4><p>Yechim kechiksa, zarar keskin ortadi</p></div>
+      <div class="card a" style="--d:6"><div class="num" style="font-size:38px">04</div><h4 style="margin-top:12px">Jamoaviy yechim</h4><p>Faqat xalqaro hamkorlikda hal bo‘ladi</p></div>
+    </div>
+    <p class="lead a" style="--d:8;margin-top:24px;font-size:17px"><b>Misol:</b> 2015–2024-yillarning har biri kuzatuvlar tarixidagi eng issiq o‘n yil qatoriga kirgan — iqlim o‘zgarishi hech bir davlatni chetlab o‘tmaydi<span class="ref">[10]</span>.</p>
+  </div>
+</section>
+
+<!-- 8. VENN -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">1-reja · O‘zaro bog‘liqlik</div>
+    <h2 class="t a" style="--d:1">Milliy va umumbashariy manfaat qayerda kesishadi?</h2>
+    <div style="display:flex;gap:56px;align-items:center">
+      <div class="venn">
+        <div class="c c1">Milliy<br>manfaat</div>
+        <div class="c c2">Umumbashariy<br>manfaat</div>
+        <div class="mid a" style="--an:pop;--d:8">Toza suv<br>Tinchlik<br>Barqaror iqlim<br>Sog‘liq</div>
+      </div>
+      <ul class="pts" style="flex:1">
+        <li class="a" style="--an:right;--d:4">Global muammo hal etilsa, milliy manfaat ham ta’minlanadi</li>
+        <li class="a" style="--an:right;--d:5">Milliy manfaatni faqat ichkarida himoya qilib bo‘lmaydi: masalan, O‘zbekiston suv resurslarining 80 % qo‘shni davlatlardan oqib keladi<span class="ref">[32]</span></li>
+        <li class="a" style="--an:right;--d:6">Oqilona yondashuv: <b class="hl">o‘z manfaatini umumiy manfaat orqali ro‘yobga chiqarish</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. KONSTITUTSIYA -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">1-reja · Huquqiy asos</div>
+    <h2 class="t a" style="--d:1">Konstitutsiya va tashqi siyosat tamoyillari</h2>
+    <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:36px">
+      <div>
+        <div class="card a" style="--an:left;--d:2">
+          <div class="tag">Yangi tahrirdagi Konstitutsiya</div>
+          <div class="num" style="margin-top:14px"><span class="count" data-to="90.21" data-dec="2">0</span><small>%</small></div>
+          <p style="margin-top:8px">ishtirokchilar 2023-yil 30-apreldagi referendumda yangi tahrirni yoqlagan; 2023-yil 1-maydan kuchga kirgan<span class="ref">[1, 20]</span></p>
+        </div>
+        <div class="quote a" style="--d:5;margin-top:22px;font-size:17px">«O‘zbekiston Respublikasi o‘z milliy manfaatlariga asoslangan holda ochiq, o‘zaro manfaatli va konstruktiv tashqi siyosat olib boradi.»<br><span style="font-size:13.5px;font-style:normal;color:var(--muted)">— O‘zR Tashqi ishlar vazirligi<span class="ref">[15]</span></span></div>
+      </div>
+      <div>
+        <p class="lead a" style="--d:3;font-size:17px;margin-bottom:14px">Konstitutsiyaning 17-moddasi bo‘yicha tashqi siyosat asoslanadigan tamoyillar<span class="ref">[1]</span>:</p>
+        <ul class="pts" style="gap:11px">
+          <li class="a" style="--an:right;--d:4">Davlatlarning suveren tengligi</li>
+          <li class="a" style="--an:right;--d:5">Kuch ishlatmaslik yoki kuch bilan tahdid qilmaslik</li>
+          <li class="a" style="--an:right;--d:6">Chegaralarning buzilmasligi, davlatlarning hududiy yaxlitligi</li>
+          <li class="a" style="--an:right;--d:7">Nizolarni tinch yo‘l bilan hal etish</li>
+          <li class="a" style="--an:right;--d:8">Boshqa davlatlarning ichki ishlariga aralashmaslik</li>
+        </ul>
+        <p class="a" style="--d:9;margin-top:14px;font-size:15.5px;color:var(--muted)">18-modda: O‘zbekiston ikki va ko‘p tomonlama munosabatlarni rivojlantirishga qaratilgan <b style="color:#fff">tinchliksevar</b> tashqi siyosatni amalga oshiradi<span class="ref">[1]</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. 2-BO'LIM -->
+<section class="slide section teal" data-img="03_global">
+  <div class="girih"></div>
+  <div class="big">2</div>
+  <div class="orbit"><div class="dot"></div></div>
+  <div class="wrap">
+    <div class="rn a">2-REJA</div>
+    <h1 class="t a" style="--d:1">Global muammolar tasnifi va ularning <span class="hl">O‘zbekistonga ta’siri</span></h1>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- 11. TASNIF -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">2-reja · Tasnif</div>
+    <h2 class="t a" style="--d:1">Global muammolarning uch guruhi</h2>
+    <div class="grid g3">
+      <div class="card a" style="--an:up;--d:2;border-top:4px solid var(--teal)"><div class="ic ic3d bg-teal"><img src="icons/tabiat.webp" alt="" draggable="false"></div><h4>«Jamiyat — tabiat»</h4><p>Ekologik inqiroz, iqlim o‘zgarishi, cho‘llanish, suv va xomashyo resurslarining kamayishi</p></div>
+      <div class="card a" style="--an:up;--d:3;border-top:4px solid var(--rose)"><div class="ic ic3d bg-rose"><img src="icons/tinchlik.webp" alt="" draggable="false"></div><h4>Davlatlararo</h4><p>Urush va tinchlik, terrorizm va ekstremizm, qashshoqlik, rivojlanishdagi tafovut</p></div>
+      <div class="card a" style="--an:up;--d:4;border-top:4px solid var(--sky)"><div class="ic ic3d bg-sky"><img src="icons/inson.webp" alt="" draggable="false"></div><h4>«Inson — jamiyat»</h4><p>Demografik muammolar, pandemiyalar, oziq-ovqat xavfsizligi, ma’naviy tahdidlar</p></div>
+    </div>
+    <p class="lead a" style="--d:6;margin-top:28px;font-size:18px">Guruhlar bir-birini kuchaytiradi: iqlim o‘zgarishi suv taqchilligini, u esa oziq-ovqat va ijtimoiy keskinlikni keltirib chiqaradi. O‘zbekiston uchun bu zanjirning eng aniq namunasi — Orol fojiasi.</p>
+  </div>
+</section>
+
+<!-- 12. OROL -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad" style="flex-direction:row;gap:36px;align-items:center">
+    <div style="flex:1">
+      <div class="kicker a">2-reja · Ekologik muammo</div>
+      <h2 class="t a" style="--d:1;font-size:32px;margin-bottom:20px">Orol fojiasi — global muammoning milliy qiyofasi</h2>
+      <div class="grid g2" style="gap:14px">
+        <div class="card a" style="--d:2;padding:18px"><div class="num" style="font-size:36px"><span class="count" data-to="68">0</span><small>ming km²</small></div><p style="font-size:14.5px;margin-top:6px">1960-yildagi maydoni; dunyodagi 4-yirik ko‘l<span class="ref">[24, 25]</span></p></div>
+        <div class="card a" style="--d:3;padding:18px"><div class="num" style="font-size:36px"><span class="count" data-to="1000">0</span><small>km³</small></div><p style="font-size:14.5px;margin-top:6px">1960–1970-yillardagi suv hajmi<span class="ref">[25]</span></p></div>
+        <div class="card a" style="--d:4;padding:18px"><div class="num" style="font-size:36px"><span class="count" data-to="38.6" data-dec="1">0</span><small>km³/yil</small></div><p style="font-size:14.5px;margin-top:6px">1960-yilgacha Amudaryodan quyilgan suv (Sirdaryodan 14,5)<span class="ref">[25]</span></p></div>
+        <div class="card a" style="--d:5;padding:18px"><div class="num" style="font-size:36px"><span class="count" data-to="5.5" data-dec="1">0</span><small>mln ga</small></div><p style="font-size:14.5px;margin-top:6px">qurigan tubda paydo bo‘lgan «Orolqum» cho‘li<span class="ref">[26]</span></p></div>
+      </div>
+      <p class="a" style="--d:6;margin-top:16px;font-size:15.5px;color:#c9d3e4;line-height:1.5">2007-yilga kelib dengiz 50 yil avvalgiga nisbatan suvining 90 % ini yo‘qotgan<span class="ref">[25]</span>; qurigan tubdan ko‘tarilgan chang va tuz bo‘ronlari aholi salomatligi va qishloq xo‘jaligiga zarar yetkazmoqda<span class="ref">[26]</span>.</p>
+    </div>
+    <div class="a" style="--an:fade;--d:1">
+      <div class="aral" style="width:380px;height:380px">
+        <svg viewBox="0 0 470 470">
+          <path class="sand" d="M150 70 C230 40 330 60 360 130 C395 205 380 300 330 360 C285 415 200 425 150 380 C100 335 90 260 100 190 C108 130 110 85 150 70Z"/>
+          <path class="old" d="M150 70 C230 40 330 60 360 130 C395 205 380 300 330 360 C285 415 200 425 150 380 C100 335 90 260 100 190 C108 130 110 85 150 70Z"/>
+          <path d="M150 70 C230 40 330 60 360 130 C395 205 380 300 330 360 C285 415 200 425 150 380 C100 335 90 260 100 190 C108 130 110 85 150 70Z" fill="none" stroke="#6aa6e0" stroke-width="2" stroke-dasharray="6 6"/>
+          <g class="now" fill="#2f86d6">
+            <path d="M170 92 C200 80 228 88 226 112 C224 134 196 140 178 130 C162 120 156 100 170 92Z"/>
+            <path d="M318 170 C340 168 350 200 346 240 C342 280 330 310 318 306 C306 300 308 250 310 215 C311 192 308 172 318 170Z"/>
+            <path d="M210 300 C226 296 236 312 230 326 C222 338 204 334 202 320 C200 310 202 302 210 300Z"/>
+          </g>
+          <text x="235" y="452" text-anchor="middle" fill="#93a1bb" font-size="14" font-family="Manrope">Sxematik tasvir</text>
+        </svg>
+      </div>
+      <div class="legend" style="flex-direction:column;gap:6px"><span><i style="border:2px dashed #6aa6e0"></i>1960-yil chegarasi</span><span><i style="background:#2f86d6"></i>Bugungi suv</span><span><i style="background:rgba(240,160,58,.5)"></i>Qurigan tub</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. IQLIM -->
+<section class="slide light">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">2-reja · Iqlim o‘zgarishi</div>
+    <h2 class="t a" style="--d:1">Iqlim o‘zgarishi va O‘zbekistonning xalqaro majburiyatlari</h2>
+    <div class="grid g4">
+      <div class="card a" style="--an:pop;--d:2"><div class="tag" style="background:#efe4cf;color:#8a6a2a">WMO, 2025</div><div class="num" style="margin-top:14px;font-size:44px">1,55<small>°C</small></div><p style="margin-top:8px;font-size:15px">2024-yilda global o‘rtacha harorat 1850–1900-yillar darajasidan shuncha yuqori bo‘ldi<span class="ref">[10]</span></p></div>
+      <div class="card a" style="--an:pop;--d:3"><div class="tag" style="background:#efe4cf;color:#8a6a2a">O‘RQ-491</div><div class="num" style="margin-top:14px;font-size:44px"><span class="count" data-to="2018">0</span></div><p style="margin-top:8px;font-size:15px">2018-yil 2-oktabrda Parij bitimi ratifikatsiya qilingan (imzolangan: 2017-yil 19-aprel)<span class="ref">[2, 9]</span></p></div>
+      <div class="card a" style="--an:pop;--d:4"><div class="tag" style="background:#efe4cf;color:#8a6a2a">NDC, 2021</div><div class="num" style="margin-top:14px;font-size:44px"><span class="count" data-to="35">0</span><small>%</small></div><p style="margin-top:8px;font-size:15px">2030-yilgacha YaIM birligiga emissiyani 2010-yil darajasidan kamaytirish (avval 10 %)<span class="ref">[9]</span></p></div>
+      <div class="card a" style="--an:pop;--d:5"><div class="tag" style="background:#efe4cf;color:#8a6a2a">NDC 3.0, COP30</div><div class="num" style="margin-top:14px;font-size:44px"><span class="count" data-to="50">0</span><small>%</small></div><p style="margin-top:8px;font-size:15px">YaIM birligiga issiqxona gazlarini kamaytirish bo‘yicha yangi maqsad (2025)<span class="ref">[14]</span></p></div>
+    </div>
+    <p class="lead a" style="--d:7;margin-top:24px;font-size:17px">Milliy javob: 2019-yilda «yashil» iqtisodiyotga o‘tish strategiyasi (2019–2030) qabul qilingan<span class="ref">[5]</span> — global majburiyat milliy dasturga aylantirilgan.</p>
+  </div>
+</section>
+
+<!-- 14. XAVFSIZLIK -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">2-reja · Xavfsizlik</div>
+    <h2 class="t a" style="--d:1">Transmilliy xavfsizlik tahdidlari</h2>
+    <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:26px">
+      <div class="grid g2" style="gap:16px">
+        <div class="card a" style="--an:left;--d:2;padding:20px"><div class="ic ic3d bg-rose"><img src="icons/terror.webp" alt="" draggable="false"></div><h4>Terrorizm va ekstremizm</h4><p style="font-size:15px">G‘oyaviy tahdidlar internet orqali tarqaladi, yoshlarni nishonga oladi</p></div>
+        <div class="card a" style="--an:left;--d:3;padding:20px"><div class="ic ic3d bg-sky"><img src="icons/kiber.webp" alt="" draggable="false"></div><h4>Kiberxavfsizlik</h4><p style="font-size:15px">Raqamlashuv bilan birga axborot tizimlariga hujumlar ortadi</p></div>
+        <div class="card a" style="--an:left;--d:4;padding:20px"><div class="ic ic3d bg-amber"><img src="icons/beqarorlik.webp" alt="" draggable="false"></div><h4>Mintaqaviy beqarorlik</h4><p style="font-size:15px">Qo‘shni hududlardagi mojarolar qochqinlar va noqonuniy savdo xavfini oshiradi</p></div>
+        <div class="card a" style="--an:left;--d:5;padding:20px"><div class="ic ic3d bg-lilac"><img src="icons/jinoyat.webp" alt="" draggable="false"></div><h4>Transmilliy jinoyatchilik</h4><p style="font-size:15px">Odam savdosi, noqonuniy migratsiya bir necha davlat hududida sodir bo‘ladi</p></div>
+      </div>
+      <div class="card a" style="--an:right;--d:6;border-color:rgba(39,179,162,.4)">
+        <div class="tag" style="background:rgba(39,179,162,.15);color:var(--teal)">Milliy javob: «Mehr» operatsiyalari</div>
+        <div class="num" style="margin-top:16px"><span class="count" data-to="531">0</span></div>
+        <p style="margin-top:8px">fuqaro 2019–2021-yillarda o‘tkazilgan 5 ta operatsiya doirasida Suriya, Iroq va Afg‘onistondagi mojaro hududlaridan qaytarilgan<span class="ref">[29]</span></p>
+        <p style="margin-top:12px">Birinchi operatsiya: 2019-yil 30-may, 156 nafar fuqaro, asosan ayollar va bolalar<span class="ref">[29]</span>. Qaytarilganlar reabilitatsiya va jamiyatga moslashtirish dasturlaridan o‘tkazilgan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15. SUV, OZIQ-OVQAT, PANDEMIYA -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">2-reja · Ijtimoiy-iqtisodiy muammolar</div>
+    <h2 class="t a" style="--d:1">Suv, oziq-ovqat va pandemiya</h2>
+    <div class="grid g3">
+      <div class="card a" style="--d:2"><div class="ic ic3d bg-sky"><img src="icons/suv.webp" alt="" draggable="false"></div><h4>Suv xavfsizligi</h4><p>2030-yilga borib yillik suv taqchilligi 7 mlrd m³ ga, 2050-yilga borib ikki baravar ko‘payishi prognoz qilinmoqda<span class="ref">[31]</span>. Suv resurslarining atigi 20 % mamlakat ichida shakllanadi<span class="ref">[32]</span>.</p></div>
+      <div class="card a" style="--d:3"><div class="ic ic3d bg-amber"><img src="icons/oziq.webp" alt="" draggable="false"></div><h4>Oziq-ovqat xavfsizligi</h4><p>Suv taqchilligi va yerlar degradatsiyasi hosildorlikka bevosita ta’sir qiladi; Orolbo‘yida cho‘llanish va sho‘rlanish keskin ortgan<span class="ref">[18]</span>.</p></div>
+      <div class="card a" style="--d:4"><div class="ic ic3d bg-teal"><img src="icons/pandemiya.webp" alt="" draggable="false"></div><h4>Pandemiyalar</h4><p>COVID-19 davrida O‘zbekiston o‘zi qiyin vaziyatda bo‘la turib Afg‘oniston, Qirg‘iziston, Tojikiston, Xitoy va Eronga insonparvarlik yordami yuborgan<span class="ref">[34]</span>.</p></div>
+    </div>
+    <div class="quote a" style="--d:6;margin-top:26px;font-size:18px">Bu muammolarning birortasini bitta davlat yolg‘iz hal qila olmaydi — ammo ularning har biri aynan milliy darajada his qilinadi.</div>
+  </div>
+</section>
+
+<!-- 16. VIDEO -->
+<section class="slide" data-video="AUGEQEywHho" data-src="video/iqlim-yashil-taraqqiyot.mp4">
+  <div class="girih"></div>
+  <div class="pad" style="align-items:center;padding-top:64px">
+    <div class="kicker a" style="align-self:flex-start">2-reja · Video</div>
+    <h2 class="t a" style="--d:1;align-self:flex-start;font-size:28px;margin-bottom:18px">Iqlim o‘zgarishi va yashil taraqqiyot</h2>
+    <div class="vbox a" style="--an:blur;--d:2">
+      <div class="ph"><div class="play"></div><span>Videoni boshlash uchun bosing · 2:32 · internet shart emas</span></div>
+    </div>
+    <div class="vmeta a" style="--d:3"><span>«Axborot 24», O‘zbekiston 24 telekanali (20.05.2026)</span><a class="btn" href="https://www.youtube.com/watch?v=AUGEQEywHho" target="_blank" rel="noopener">YouTube’da ochish ↗</a></div>
+  </div>
+</section>
+
+<!-- 17. JADVAL -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">2-reja · Xulosa</div>
+    <h2 class="t a" style="--d:1;margin-bottom:14px">Global muammo → milliy oqibat → milliy javob</h2>
+    <table class="tb">
+      <tr class="a" style="--d:2"><th>Global muammo</th><th>O‘zbekistonga ta’siri</th><th>Milliy javob</th></tr>
+      <tr class="a" style="--an:left;--d:3"><td>Ekologik inqiroz</td><td>Orol qurishi, 5,5 mln ga «Orolqum»<span class="ref">[26]</span></td><td>Konstitutsiya 49-moddasi, qurigan tubda yashil qoplamalar<span class="ref">[1, 6]</span></td></tr>
+      <tr class="a" style="--an:left;--d:4"><td>Iqlim o‘zgarishi</td><td>2030-yilgacha 7 mlrd m³ suv taqchilligi<span class="ref">[31]</span></td><td>Parij bitimi, NDC, «yashil» iqtisodiyot strategiyasi<span class="ref">[2, 5, 9]</span></td></tr>
+      <tr class="a" style="--an:left;--d:5"><td>Ekstremizm</td><td>Mojaro hududlariga tushib qolgan fuqarolar</td><td>«Mehr» operatsiyalari — 531 fuqaro<span class="ref">[29]</span></td></tr>
+      <tr class="a" style="--an:left;--d:6"><td>Pandemiya</td><td>Sog‘liq va iqtisodiyotga zarba</td><td>Qo‘shnilarga insonparvarlik yordami<span class="ref">[34]</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 25. 3-BO'LIM -->
+<section class="slide section" data-img="04_tashabbus">
+  <div class="girih"></div>
+  <div class="big">3</div>
+  <div class="orbit"><div class="dot"></div></div>
+  <div class="wrap">
+    <div class="rn a">3-REJA</div>
+    <h1 class="t a" style="--d:1">O‘zbekistonning umumbashariy muammolarni hal etishdagi <span class="hl">tashabbuslari</span></h1>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- 26. OROL TIMELINE -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">3-reja · Orol tashabbuslari</div>
+    <h2 class="t a" style="--d:1;margin-bottom:0;font-size:32px">Orol muammosi: milliy dardni xalqaro kun tartibiga olib chiqish</h2>
+    <div class="tline" style="height:300px">
+      <svg viewBox="0 0 1136 20" preserveAspectRatio="none"><path class="path" d="M0 10 H1136"/></svg>
+      <div class="ev a" style="left:0;--d:2"><div class="yr">2018<small>27-noyabr</small></div><div class="pt"></div><h5>BMT trast fondi</h5><p>Inson xavfsizligi bo‘yicha ko‘p tomonlama sheriklik trast fondi ish boshladi; hukumat 6,5 mln $ ajratdi<span class="ref">[12, 13]</span></p></div>
+      <div class="ev a" style="left:295px;--d:4"><div class="yr">2019<small>24–25-oktabr</small></div><div class="pt"></div><h5>Nukus konferensiyasi</h5><p>BMT shafeligida 28 davlatdan 150 vakil ishtirok etgan anjuman<span class="ref">[27]</span></p></div>
+      <div class="ev a" style="left:590px;--d:6"><div class="yr">2021<small>18-may</small></div><div class="pt"></div><h5>A/RES/75/278</h5><p>BMT Bosh Assambleyasi Orolbo‘yini ekologik innovatsiyalar va texnologiyalar hududi deb e’lon qildi (ovozga qo‘yilmasdan, konsensus bilan)<span class="ref">[8, 17]</span></p></div>
+      <div class="ev a" style="left:885px;--d:8"><div class="yr">2024<small>oktabr</small></div><div class="pt"></div><h5>Yashil qoplama</h5><p>Orolbo‘yida yashil qoplamalar maydoni 2 mln gektardan oshdi<span class="ref">[19]</span></p></div>
+    </div>
+    <div class="grid g3 a" style="--d:9;gap:14px">
+      <div class="card" style="padding:14px 18px;display:flex;gap:14px;align-items:center"><div class="num" style="font-size:30px">293<small>ming+</small></div><p style="font-size:14px">Qoraqalpog‘iston aholisi fond loyihalaridan foyda ko‘rgan (2023)<span class="ref">[11]</span></p></div>
+      <div class="card" style="padding:14px 18px;display:flex;gap:14px;align-items:center"><div class="num" style="font-size:30px">7</div><p style="font-size:14px">rivojlanish loyihasi 8 tuman va Nukus shahrida qo‘llab-quvvatlangan<span class="ref">[11]</span></p></div>
+      <div class="card" style="padding:14px 18px;display:flex;gap:14px;align-items:center"><div class="num" style="font-size:30px">1,52<small>mln ga</small></div><p style="font-size:14px">to‘qayzor 2022-yil fevralgacha qurigan tubda barpo etilgan<span class="ref">[18]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27. MA'RIFAT -->
+<section class="slide light">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">3-reja · Ma’naviy xavfsizlik</div>
+    <h2 class="t a" style="--d:1">«Ma’rifat va diniy bag‘rikenglik» rezolyutsiyasi</h2>
+    <div class="grid" style="grid-template-columns:1fr 1.25fr;gap:40px;align-items:center">
+      <div class="card a" style="--an:pop;--d:2;text-align:center;padding:34px">
+        <div class="num" style="font-size:78px"><span class="count" data-to="193">0</span></div>
+        <p style="margin-top:12px;font-size:17px">BMT a’zo davlatining barchasi qo‘llab-quvvatlagan<span class="ref">[28]</span></p>
+        <div class="tag" style="margin-top:18px;background:#efe4cf;color:#8a6a2a">A/RES/73/128 · 12.12.2018</div>
+      </div>
+      <ul class="pts">
+        <li class="a" style="--an:right;--d:3">Hujjat loyihasi O‘zbekiston tomonidan ishlab chiqilgan; BMT Bosh Assambleyasi 73-sessiyasining 51-yalpi majlisida qabul qilingan<span class="ref">[7, 28]</span></li>
+        <li class="a" style="--an:right;--d:4">Maqsad — bag‘rikenglik va o‘zaro hurmatni qaror toptirish, diniy erkinlikni ta’minlash, dindorlar huquqini himoya qilish<span class="ref">[7]</span></li>
+        <li class="a" style="--an:right;--d:5">Ekstremizmga qarshi kurashda <b>ta’lim va ma’rifat</b> asosiy vosita sifatida e’tirof etildi</li>
+        <li class="a" style="--an:right;--d:6">Milliy tajriba (masalan, «Mehr» reabilitatsiya modeli) xalqaro me’yorga aylandi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 28. YASHIL MAKON -->
+<section class="slide teal">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">3-reja · Ekologiya</div>
+    <h2 class="t a" style="--d:1">«Yashil makon» umummilliy loyihasi (2021-yildan)</h2>
+    <div class="grid g4">
+      <div class="card a" style="--an:pop;--d:2"><div class="num" style="font-size:44px"><span class="count" data-to="200">0</span><small>mln</small></div><p style="margin-top:10px;font-size:15px">tup daraxt va buta — har yili ekish rejasi<span class="ref">[19]</span></p></div>
+      <div class="card a" style="--an:pop;--d:3"><div class="num" style="font-size:44px"><span class="count" data-to="227">0</span><small>mln</small></div><p style="margin-top:10px;font-size:15px">tup ko‘chat 2024-yilda amalda ekilgan<span class="ref">[22]</span></p></div>
+      <div class="card a" style="--an:pop;--d:4"><div class="num" style="font-size:44px"><span class="count" data-to="872">0</span><small>mln</small></div><p style="margin-top:10px;font-size:15px">tup ko‘chat loyihaning dastlabki 4 yilida ekilgan<span class="ref">[23]</span></p></div>
+      <div class="card a" style="--an:pop;--d:5"><div class="num" style="font-size:44px">8→<span class="count" data-to="30">0</span><small>%</small></div><p style="margin-top:10px;font-size:15px">shaharlarda yashil maydonlar ulushini oshirish maqsadi<span class="ref">[33]</span></p></div>
+    </div>
+    <p class="lead a" style="--d:7;margin-top:24px;font-size:17px">2026-yil 23-sentabrdagi PF-206-son Farmon loyihani mahallalar darajasiga olib tushdi: har bir tuman (shahar)da kamida 10 gektarlik mahalla mikroo‘rmoni tashkil etish belgilandi<span class="ref">[4]</span>.</p>
+  </div>
+</section>
+
+<!-- 29. XALQARO MAYDON -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">3-reja · Xalqaro maydon</div>
+    <h2 class="t a" style="--d:1">Milliy tashabbusdan global qarorgacha</h2>
+    <div class="grid g3" style="gap:18px">
+      <div class="card a" style="--an:pop;--d:2;padding:20px"><div class="ic ic3d bg-teal"><img src="icons/ormon.webp" alt="" draggable="false"></div><h4>O‘rmonlar rezolyutsiyasi (2024)</h4><p style="font-size:15px">BMT O‘zbekiston tashabbusi bilan o‘rmonlarni tiklash va yer degradatsiyasiga qarshi kurash bo‘yicha rezolyutsiya qabul qildi<span class="ref">[21]</span></p></div>
+      <div class="card a" style="--an:pop;--d:3;padding:20px"><div class="ic ic3d bg-amber"><img src="icons/hamkorlik.webp" alt="" draggable="false"></div><h4>Donorlar ishtiroki</h4><p style="font-size:15px">Trast fondga Norvegiya, Finlyandiya, Koreya Respublikasi, Yevropa Ittifoqi va boshqalar hissa qo‘shgan<span class="ref">[11]</span></p></div>
+      <div class="card a" style="--an:pop;--d:4;padding:20px"><div class="ic ic3d bg-sky"><img src="icons/markaz.webp" alt="" draggable="false"></div><h4>Innovatsiya markazi</h4><p style="font-size:15px">Nukus tumanida Prezident huzuridagi Orolbo‘yi xalqaro innovatsiya markazi tashkil etildi<span class="ref">[17]</span></p></div>
+      <div class="card a" style="--an:pop;--d:5;padding:20px"><div class="ic ic3d bg-lilac"><img src="icons/iqlim.webp" alt="" draggable="false"></div><h4>Iqlim majburiyatlari</h4><p style="font-size:15px">Milliy hissa bosqichma-bosqich oshirildi: 10 % → 35 % → 50 %<span class="ref">[9, 14]</span></p></div>
+      <div class="card a" style="--an:pop;--d:6;padding:20px"><div class="ic ic3d bg-rose"><img src="icons/yashil.webp" alt="" draggable="false"></div><h4>«Yashil» iqtisodiyot</h4><p style="font-size:15px">PQ-4477 (04.10.2019): 2019–2030-yillarga mo‘ljallangan o‘tish strategiyasi<span class="ref">[5]</span></p></div>
+      <div class="card a" style="--an:pop;--d:7;padding:20px"><div class="ic ic3d bg-teal"><img src="icons/yordam.webp" alt="" draggable="false"></div><h4>Insonparvarlik yordami</h4><p style="font-size:15px">Pandemiya davrida qo‘shni davlatlarga tibbiy va oziq-ovqat yordami<span class="ref">[34]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30. 4-BO'LIM -->
+<section class="slide section teal" data-img="05_hamkorlik">
+  <div class="girih"></div>
+  <div class="big">4</div>
+  <div class="orbit"><div class="dot"></div></div>
+  <div class="wrap">
+    <div class="rn a">4-REJA</div>
+    <h1 class="t a" style="--d:1">Milliy manfaat va global hamkorlik uyg‘unligi: <span class="hl">tamoyillar va istiqbollar</span></h1>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- 31. TAMOYILLAR -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">4-reja · Tamoyillar</div>
+    <h2 class="t a" style="--d:1">Oqilona yondashuvning besh tamoyili</h2>
+    <div class="grid g5">
+      <div class="card a" style="--an:pop;--d:2"><div class="num" style="font-size:34px">01</div><h4 style="margin-top:12px">Pragmatizm</h4><p>Mafkura emas, aniq natija va o‘zaro manfaat</p></div>
+      <div class="card a" style="--an:pop;--d:3"><div class="num" style="font-size:34px">02</div><h4 style="margin-top:12px">Ochiqlik</h4><p>Barcha hamkorlar bilan muloqot</p></div>
+      <div class="card a" style="--an:pop;--d:4"><div class="num" style="font-size:34px">03</div><h4 style="margin-top:12px">Muvozanat</h4><p>Ikki va ko‘p tomonlama aloqalarni har tomonlama rivojlantirish<span class="ref">[1]</span></p></div>
+      <div class="card a" style="--an:pop;--d:5"><div class="num" style="font-size:34px">04</div><h4 style="margin-top:12px">Mintaqaviylik</h4><p>Yechimni avvalo qo‘shnilar bilan birga izlash</p></div>
+      <div class="card a" style="--an:pop;--d:6"><div class="num" style="font-size:34px">05</div><h4 style="margin-top:12px">Tashabbuskorlik</h4><p>Milliy tajribani xalqaro maydonga olib chiqish</p></div>
+    </div>
+    <div class="grid g2 a" style="--d:8;margin-top:22px">
+      <div class="card" style="display:flex;gap:20px;align-items:center"><div class="num" style="font-size:44px"><span class="count" data-to="159">0</span></div><p>davlat bilan diplomatik aloqalar o‘rnatilgan<span class="ref">[16]</span></p></div>
+      <div class="card" style="display:flex;gap:20px;align-items:center"><div class="num" style="font-size:44px">$<span class="count" data-to="81.2" data-dec="1">0</span><small>mlrd</small></div><p>2025-yildagi tashqi savdo aylanmasi, 2024-yilga nisbatan +20,7 %<span class="ref">[30]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 32. STRATEGIYA VA YOSHLAR -->
+<section class="slide light">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">4-reja · Istiqbol</div>
+    <h2 class="t a" style="--d:1">«O‘zbekiston — 2030» strategiyasi va har birimizning o‘rnimiz</h2>
+    <div class="grid g2" style="gap:30px">
+      <div class="card a" style="--an:left;--d:2">
+        <div class="tag" style="background:#efe4cf;color:#8a6a2a">Strategiyadagi yo‘nalishlar<span class="ref">[3]</span></div>
+        <ul class="pts" style="margin-top:16px;gap:10px">
+          <li style="font-size:16.5px">Suv resurslarini tejash va atrof-muhitni muhofaza qilish</li>
+          <li style="font-size:16.5px">«Xavfsiz va tinchliksevar davlat» tamoyiliga asoslangan siyosatni izchil davom ettirish</li>
+          <li style="font-size:16.5px">Barqaror iqtisodiy o‘sish orqali aholi farovonligini ta’minlash</li>
+        </ul>
+      </div>
+      <div class="card a" style="--an:right;--d:4">
+        <div class="tag" style="background:#d9efe9;color:#1b8075">Fuqaro va yoshlar ishtiroki</div>
+        <ul class="pts" style="margin-top:16px;gap:10px">
+          <li style="font-size:16.5px">Suv va energiyani tejash — kundalik odat</li>
+          <li style="font-size:16.5px">«Yashil makon» va mahalla mikroo‘rmonlarida qatnashish<span class="ref">[4]</span></li>
+          <li style="font-size:16.5px">Axborot gigiyenasi: yot g‘oyalarga tanqidiy qarash</li>
+        </ul>
+      </div>
+    </div>
+    <p class="a" style="--d:6;margin-top:18px;font-size:14px;color:#6b7180">Izoh: PF-158-son Farmon 2026-yil 17-fevraldan o‘z kuchini yo‘qotgan; strategiya 2026-yilda yangi davlat dasturi orqali amalga oshirilmoqda<span class="ref">[3]</span>.</p>
+  </div>
+</section>
+
+<!-- 33. XULOSA -->
+<section class="slide">
+  <div class="girih"></div>
+  <div class="pad">
+    <div class="kicker a">Xulosa</div>
+    <h2 class="t a" style="--d:1">Asosiy xulosalar</h2>
+    <ul class="pts" style="gap:16px">
+      <li class="a" style="--an:left;--d:2">Milliy manfaat va umumbashariy manfaat bir-biriga zid emas: Konstitutsiyaning o‘zi tashqi siyosatni xalqning oliy manfaatlari va tinchliksevarlik bilan bog‘laydi<span class="ref">[1]</span>.</li>
+      <li class="a" style="--an:left;--d:3">Orol fojiasi, iqlim o‘zgarishi, suv taqchilligi va ekstremizm O‘zbekiston uchun global muammolarning eng aniq milliy ko‘rinishlaridir.</li>
+      <li class="a" style="--an:left;--d:4">O‘zbekiston milliy muammolarni BMT darajasiga olib chiqdi: A/RES/73/128 (2018), A/RES/75/278 (2021) va 2024-yilgi o‘rmonlar rezolyutsiyasi<span class="ref">[7, 8, 21]</span>.</li>
+      <li class="a" style="--an:left;--d:5">Ochiq, pragmatik va muvozanatli tashqi siyosat — milliy manfaatni global hamkorlik orqali himoya qilish yo‘lidir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TEST KIRISH -->
+<section class="slide section teal" data-img="06_test">
+  <div class="girih"></div>
+  <div class="big" style="font-size:380px;bottom:-60px">?</div>
+  <div class="wrap">
+    <div class="rn a">BILIMNI TEKSHIRISH</div>
+    <h1 class="t a" style="--d:1">Test: <span class="hl">barcha rejalar</span> bo‘yicha</h1>
+    <p class="lead a" style="--d:3;margin-top:22px">8 ta savol. Variantni bosing — to‘g‘ri javob darhol yashil rangda ko‘rinadi va izoh chiqadi.</p>
+    <div class="bar"></div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="1">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 1 / 8</div>
+    <h2 class="t a" style="--d:1">Global (umumbashariy) muammolarning asosiy belgisi qaysi?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>Faqat bitta davlat hududida yuz beradi</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>Butun insoniyatga tahdid soladi va faqat birgalikda hal etiladi</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>Faqat iqtisodiy xarakterga ega</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>Qisqa muddatda o‘z-o‘zidan yo‘qoladi</button>
+    </div>
+    <div class="expl">Global muammolar sayyoraviy ko‘lamga ega, insoniyat hayotiga xavf soladi va faqat xalqaro hamkorlikda hal bo‘ladi.</div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="2">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 2 / 8</div>
+    <h2 class="t a" style="--d:1">Yangi tahrirdagi O‘zbekiston Respublikasi Konstitutsiyasi qachon referendumda qabul qilingan?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>1992-yil 8-dekabr</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>2021-yil 18-may</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>2023-yil 30-aprel</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>2018-yil 12-dekabr</button>
+    </div>
+    <div class="expl">Yangi tahrirdagi Konstitutsiya 2023-yil 30-apreldagi referendumda qabul qilingan (90,21 % yoqlagan) va 1-maydan kuchga kirgan.</div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="0">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 3 / 8</div>
+    <h2 class="t a" style="--d:1">Konstitutsiyaning 17-moddasida qaysi tamoyil tashqi siyosat asosi sifatida belgilangan?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>Boshqa davlatlarning ichki ishlariga aralashmaslik</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>Faqat bitta yirik davlat bilan ittifoq tuzish</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>Tashqi dunyodan to‘liq yopiqlik</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>Harbiy bloklarga majburiy a’zolik</button>
+    </div>
+    <div class="expl">17-modda: suveren tenglik, kuch ishlatmaslik, chegaralar buzilmasligi, hududiy yaxlitlik, nizolarni tinch hal etish va ichki ishlarga aralashmaslik.</div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="3">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 4 / 8</div>
+    <h2 class="t a" style="--d:1">1960-yilda Orol dengizining maydoni qancha bo‘lgan?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>5,5 ming km²</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>15 ming km²</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>371 ming km²</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>68 ming km²</button>
+    </div>
+    <div class="expl">1960-yilda Orol maydoni taxminan 68 ming km², suv hajmi 1000 km³ bo‘lgan; u dunyodagi to‘rtinchi yirik ko‘l edi.</div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="1">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 5 / 8</div>
+    <h2 class="t a" style="--d:1">O‘zbekiston Parij bitimini qaysi qonun bilan ratifikatsiya qilgan?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>PF-158, 2023-yil 11-sentabr</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>O‘RQ-491, 2018-yil 2-oktabr</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>PQ-4477, 2019-yil 4-oktabr</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>A/RES/75/278, 2021-yil 18-may</button>
+    </div>
+    <div class="expl">O‘RQ-491-son Qonun — «Parij bitimini (Parij, 2015-yil 12-dekabr) ratifikatsiya qilish to‘g‘risida», 2018-yil 2-oktabr.</div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="2">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 6 / 8</div>
+    <h2 class="t a" style="--d:1;font-size:28px">2021-yilda yangilangan NDC bo‘yicha 2030-yilgacha YaIM birligiga issiqxona gazlari emissiyasi 2010-yil darajasidan necha foizga kamaytiriladi?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>10 %</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>20 %</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>35 %</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>70 %</button>
+    </div>
+    <div class="expl">2021-yilda maqsad 10 foizdan 35 foizga oshirilgan; 2025-yilda COP30 da taqdim etilgan NDC 3.0 da 50 % maqsad qo‘yilgan.</div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="1">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 7 / 8</div>
+    <h2 class="t a" style="--d:1;font-size:28px">Orolbo‘yi mintaqasini ekologik innovatsiyalar va texnologiyalar hududi deb e’lon qilgan BMT rezolyutsiyasi qaysi?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>A/RES/73/128, 2018-yil 12-dekabr</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>A/RES/75/278, 2021-yil 18-may</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>PQ-4477, 2019-yil 4-oktabr</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>O‘RQ-491, 2018-yil 2-oktabr</button>
+    </div>
+    <div class="expl">BMT Bosh Assambleyasi 2021-yil 18-mayda O‘zbekiston taklifi bilan A/RES/75/278 rezolyutsiyasini konsensus asosida qabul qildi.</div>
+  </div>
+</section>
+
+
+<section class="slide quiz" data-correct="2" data-last="1">
+  <div class="girih"></div>
+  <div class="score">Natija: <span class="sc">0</span> / 8</div>
+  <div class="pad">
+    <div class="qn a">SAVOL 8 / 8</div>
+    <h2 class="t a" style="--d:1;font-size:28px">«Ma’rifat va diniy bag‘rikenglik» rezolyutsiyasini (A/RES/73/128) BMTga a’zo nechta davlat qo‘llab-quvvatlagan?</h2>
+    <div class="opts">
+      <button class="opt a" style="--d:2"><span class="l">A</span>51 ta</button>
+      <button class="opt a" style="--d:3"><span class="l">B</span>120 ta</button>
+      <button class="opt a" style="--d:4"><span class="l">C</span>193 ta — barchasi</button>
+      <button class="opt a" style="--d:5"><span class="l">D</span>159 ta</button>
+    </div>
+    <div class="expl">2018-yil 12-dekabrda qabul qilingan, loyihasi O‘zbekiston tomonidan ishlab chiqilgan rezolyutsiyani BMTga a’zo barcha 193 davlat qo‘llab-quvvatlagan.</div>
+    <div class="final"></div>
+  </div>
+</section>
+
+<!-- 34. ADABIYOTLAR -->
+<section class="slide light bibs">
+  <div class="girih"></div>
+  <div class="pad" style="padding:34px 56px 46px;justify-content:flex-start">
+    <div class="kicker a" style="margin-bottom:8px">Manbalar · murojaat sanasi: 03.12.2026</div>
+    <h2 class="t a" style="--d:1;font-size:24px;margin-bottom:12px">Foydalanilgan adabiyotlar</h2>
+    <div class="bib a" style="--d:2">
+      <h6>Normativ-huquqiy hujjatlar</h6>
+      <p><b>1.</b> O‘zbekiston Respublikasi Konstitutsiyasi (2023-yil 30-apreldagi referendumda qabul qilingan, 01.05.2023 dan kuchda). — lex.uz/docs/6445145</p>
+      <p><b>2.</b> O‘zR Qonuni «Parij bitimini (Parij, 2015-yil 12-dekabr) ratifikatsiya qilish to‘g‘risida», 02.10.2018, O‘RQ-491. — lex.uz/docs/3924460</p>
+      <p><b>3.</b> O‘zR Prezidentining «“O‘zbekiston — 2030” strategiyasi to‘g‘risida»gi Farmoni, 11.09.2023, PF-158 (17.02.2026 dan kuchini yo‘qotgan). — lex.uz/docs/6600404</p>
+      <p><b>4.</b> O‘zR Prezidentining «“Yashil makon” umummilliy loyihasini amalga oshirishda mahallalar rolini kuchaytirish… chora-tadbirlar to‘g‘risida»gi Farmoni, 23.09.2026, PF-206. — lex.uz/docs/8509858</p>
+      <p><b>5.</b> O‘zR Prezidentining «2019–2030-yillar davrida O‘zbekiston Respublikasining “yashil” iqtisodiyotga o‘tish strategiyasini tasdiqlash to‘g‘risida»gi qarori, 04.10.2019, PQ-4477. — lex.uz/docs/4539502</p>
+      <p><b>6.</b> O‘zR Vazirlar Mahkamasining «Orol dengizi tubidagi suvi qurigan hududlarda “yashil qoplamalar” — himoya o‘rmonzorlari barpo etishni jadallashtirish chora-tadbirlari to‘g‘risida»gi qarori, 15.02.2019, 132-son. — lex.uz/docs/4202183</p>
+      <h6>Xalqaro hujjatlar va hisobotlar</h6>
+      <p><b>7.</b> UN General Assembly. Resolution A/RES/73/128 «Enlightenment and religious tolerance», 12.12.2018. — digitallibrary.un.org/record/1657069</p>
+      <p><b>8.</b> UN General Assembly. Resolution A/RES/75/278 «Declaring the Aral Sea region a zone of ecological innovations and technologies», 18.05.2021. — digitallibrary.un.org/record/3928288</p>
+      <p><b>9.</b> Republic of Uzbekistan. Updated Nationally Determined Contribution. — UNFCCC, 2021. — unfccc.int</p>
+      <p><b>10.</b> WMO. State of the Global Climate 2024. — Geneva, 2025. — wmo.int/node/25826</p>
+      <p><b>11.</b> UN MPHSTF for the Aral Sea Region in Uzbekistan. Annual Fund-Level Report 2023. — uzbekistan.un.org/en/download/163313/272386</p>
+      <p><b>12.</b> BMTTD O‘zbekiston. Orolbo‘yi mintaqasi uchun inson xavfsizligi bo‘yicha ko‘psheriklik trast fondi, 27.11.2018. — undp.org/uz/node/134341</p>
+      <p><b>13.</b> BMTning O‘zbekistondagi vakolatxonasi. The Government of Uzbekistan continues to support communities of the Aral Sea region. — uzbekistan.un.org/en/176037</p>
+      <p><b>14.</b> BMTTD O‘zbekiston. O‘zbekiston iqlim chaqiriqlariga faol harakatlar bilan javob bermoqda (NDC 3.0), 22.12.2025. — undp.org/uz/node/563061</p>
+      <h6>Rasmiy saytlar va OAV</h6>
+      <p><b>15.</b> O‘zR Tashqi ishlar vazirligi. O‘zbekiston Respublikasi tashqi siyosati. — gov.uz/oz/mfa/sections/view/14455</p>
+      <p><b>16.</b> Hukumat portali. Tashqi siyosat va xavfsizlik. — gov.uz/oz/activity_page/foreign_policy</p>
+      <p><b>17.</b> president.uz. O‘zbekiston Prezidenti tomonidan taklif etilgan rezolyutsiya BMT Bosh Assambleyasi tomonidan ma’qullandi, 18.05.2021. — president.uz/oz/lists/view/4373</p>
+      <p><b>18.</b> president.uz. Shavkat Mirziyoyev Orol dengizining qurigan tubiga bordi, 23.02.2022. — president.uz/oz/lists/view/5003</p>
+      <p><b>19.</b> president.uz. «Yashil makon» loyihasi doirasida galdagi vazifalar belgilab olindi, 21.10.2024. — president.uz/oz/lists/view/7629</p>
+      <p><b>20.</b> president.uz. O‘zR Prezidentining yangi tahrirdagi Konstitutsiya qabul qilinishi munosabati bilan Farmoni. — president.uz/oz/lists/view/6287</p>
+      <p><b>21.</b> Ekologiya vazirligi. BMT O‘zbekiston tashabbusi bilan o‘rmonlarni qayta tiklash… rezolyutsiyani qabul qildi, 14.08.2024. — gov.uz/oz/eco/news/view/18776</p>
+      <p><b>22.</b> Ekologiya vazirligi. Joriy yilning bahorgi mavsumida 130 mln tupdan ortiq daraxt va buta ko‘chatlari o‘tqazildi. — gov.uz/oz/eco/news/view/52101</p>
+      <p><b>23.</b> O‘rmon xo‘jaligi agentligi. The goal is to bring the level of greenery to 30 percent by 2030. — gov.uz/en/urmon/news/view/55811</p>
+      <p><b>24.</b> Encyclopaedia Britannica. Aral Sea. — britannica.com/place/Aral-Sea</p>
+      <p><b>25.</b> Daryo.uz. Paxta siyosati, samarasiz sug‘orish tizimi… — Orol dengizi qurishiga olib kelgan sabablar, 27.12.2024. — daryo.uz/norAGSo8</p>
+      <p><b>26.</b> Yuz.uz. Orol mintaqasida ekologik innovatsiyalar va texnologiyalar: tarixiy tashabbus amalga oshadi. — yuz.uz</p>
+      <p><b>27.</b> Yuz.uz. BMTning maxsus rezolyutsiyasi Orolbo‘yi mintaqasining innovatsion rivojlanishini rag‘batlantiradi. — yuz.uz</p>
+      <p><b>28.</b> Yuz.uz. BMTning «Ma’rifat va diniy bag‘rikenglik» rezolyutsiyasining mohiyati va ahamiyati. — yuz.uz</p>
+      <p><b>29.</b> Yuz.uz. O‘zbekistonning inson huquqlarini ta’minlash sohasidagi ibratli amaliyoti e’tirof etildi («Mehr»). — yuz.uz; president.uz/oz/lists/view/2605</p>
+      <p><b>30.</b> Yuz.uz. Yangi O‘zbekiston: global siyosatda yangi ovoz va yangi maqom. — yuz.uz/uz/news/news-I7Cb0j</p>
+      <p><b>31.</b> Kun.uz. O‘zbekistonda suv resurslari taqchilligi: muammolar va yechimlar, 04.04.2025. — kun.uz</p>
+      <p><b>32.</b> Kun.uz. 2030 yilga borib O‘zbekistonga 7 milliard kub metr suv yetishmaydi — Suv xo‘jaligi vazirligi. — kun.uz/38806395</p>
+      <p><b>33.</b> Kun.uz. Yiliga 200 million tup ko‘chat ekishni reja qilganmiz — prezident, 2021. — kun.uz/87716011</p>
+      <p><b>34.</b> Kun.uz. Uzbekistan sends humanitarian aid to Tajikistan, 09.04.2020. — kun.uz/en/news/2020/04/09</p>
+    </div>
+  </div>
+</section>
+
+<!-- 35. RAHMAT -->
+<section class="slide section cover" data-img="07_rahmat">
+  <div class="girih"></div>
+  <div class="title-globe a" style="--an:blur;--d:1;opacity:.6">
+    <svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="250" fill="url(#gg)"/><g fill="none" stroke="rgba(255,255,255,.16)"><ellipse cx="320" cy="320" rx="250" ry="90"/><ellipse cx="320" cy="320" rx="250" ry="180"/><g class="meridians"><ellipse cx="320" cy="320" rx="60" ry="250"/><ellipse cx="320" cy="320" rx="140" ry="250"/><ellipse cx="320" cy="320" rx="210" ry="250"/></g></g><circle cx="372" cy="262" r="9" fill="#f0a03a"/></svg>
+  </div>
+  <div class="wrap">
+    <h1 class="t a" style="--d:0;font-size:64px">E’tiboringiz<br>uchun <span class="hl">rahmat!</span></h1>
+    <div class="bar"></div>
+  </div>
+</section>
+
+</div></div>
+
+<div id="ui">
+  <button id="prev" title="Oldingi (←)">‹</button>
+  <div id="counter" aria-live="polite">1 / 1</div>
+  <button id="next" title="Keyingi (→)">›</button>
+  <button id="fs" title="To‘liq ekran (F)">⛶</button>
+  <a id="home" href="/#presentations" title="Prezentatsiyalarga qaytish" style="display:grid;place-items:center;width:clamp(40px,3.6vmin,68px);height:clamp(40px,3.6vmin,68px);border-radius:2px;border:1px solid rgba(235,231,220,.25);background:rgba(18,26,48,.7);color:#fff;text-decoration:none;font-size:clamp(16px,1.5vmin,26px)">⌂</a>
+</div>
+
+<script>
+/* REWORK-2026 · slayd dvigateli: moslashuv (zoom — katta monitorda ham tiniq), har xil o'tishlar,
+   har xil kirish animatsiyalari, YouTube (fayldan ochilganda ham), 8 ta test, yangi rasmlar. */
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  const W=1280,H=720;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0;
+  const ID=window.IMGDATA||null;   /* bitta faylli versiyada rasmlar shu yerda */
+
+  /* 1) Moslashuv. CSS zoom sahifani haqiqiy o'lchamda qayta chizadi — 2K/4K monitorda ham matn va chiziqlar tiniq. */
+  const canZoom=CSS.supports&&CSS.supports('zoom','2');
+  function fit(){
+    const s=Math.min(innerWidth/W,innerHeight/H);
+    if(canZoom){stage.style.zoom=s;stage.style.transform='none';}
+    else{stage.style.zoom='';stage.style.transform='scale('+s+')';}
+  }
+  addEventListener('resize',fit);fit();
+  /* chetdagi bo'sh joy joriy slayd rangida bo'ladi (qora chiziqlar ko'rinmaydi) */
+  function letterbox(sl){const c=getComputedStyle(sl).backgroundColor;document.body.style.backgroundColor=c;document.documentElement.style.backgroundColor=c;}
+
+  function animateCounts(sl){
+    sl.querySelectorAll('.count').forEach(el=>{
+      const to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||0),dur=1600,st=performance.now()+400;
+      el.textContent=(0).toFixed(dec).replace('.',',');
+      function tick(t){
+        const p=Math.min(Math.max((t-st)/dur,0),1),e=1-Math.pow(1-p,3);
+        el.textContent=(to*e).toFixed(dec).replace('.',',');
+        if(p<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* 2) Video. Sahifa veb-manzil orqali ochilsa — YouTube to'g'ridan-to'g'ri ishlaydi.
+     Fayl kompyuterdan ochilsa (file://) YouTube 153-xato beradi, shuning uchun video ganisher.uz dagi
+     kichik oraliq sahifa orqali ochiladi; u ham ishlamasa — YouTube'ni alohida oynada ochish taklif qilinadi. */
+  const YT_WRAP='https://www.ganisher.uz/yt.html';
+  function vnote(box,html){const n=document.createElement('div');n.className='vnote';n.innerHTML=html;box.appendChild(n);return n;}
+  function stopVideo(sl){
+    const box=sl.querySelector('.vbox');if(!box)return;
+    box.querySelectorAll('iframe,video,.vnote,.loading').forEach(x=>x.remove());
+    box.querySelector('.ph').style.display='';
+  }
+  /* video manbasi: <script id="vdata"> ichidagi base64 (bitta fayl) → Blob; bo'lmasa data-src fayl yo'li */
+  let vblob=null;
+  function localVideoURL(sl){
+    const emb=document.getElementById('vdata');
+    if(emb&&emb.dataset.for===sl.dataset.video){
+      if(!vblob)vblob=fetch('data:video/mp4;base64,'+emb.textContent.trim()).then(r=>r.blob()).then(b=>URL.createObjectURL(b));
+      return vblob;
+    }
+    if(sl.dataset.src)return Promise.resolve(sl.dataset.src);
+    return null;
+  }
+  function openYT(id){window.open('https://www.youtube.com/watch?v='+id,'ytvideo','width=1280,height=760');}
+  document.querySelectorAll('.vbox .ph').forEach(ph=>{
+    ph.style.setProperty('--poster','url("'+(ID&&ID['video-poster']?ID['video-poster']:'img/v2/video-poster.jpg')+'")');
+    ph.addEventListener('click',e=>{
+      e.stopPropagation();
+      const sl=ph.closest('.slide'),id=sl.dataset.video,box=ph.parentNode;
+      ph.style.display='none';
+      /* 1-navbat: video taqdimotning o'zida (bitta faylli versiya) yoki yonidagi video/ papkasida — internet shart emas */
+      const local=localVideoURL(sl);
+      if(local){
+        const v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+        local.then(u=>{v.src=u;box.appendChild(v);v.play().catch(()=>{});})
+             .catch(()=>{v.remove();ph.style.display='';sl.dataset.src='';ph.click();});
+        v.onerror=()=>{v.remove();if(!sl._ytTried){sl._ytTried=1;sl.dataset.src='';ph.style.display='';ph.click();}};
+        return;
+      }
+      if(!navigator.onLine){
+        const n=vnote(box,'<b>Internet ulanmagan</b><span>Videoni koʻrish uchun internetga ulaning va qayta bosing.</span><button class="btn">Qayta urinish</button>');
+        n.querySelector('button').onclick=ev=>{ev.stopPropagation();stopVideo(sl);};return;
+      }
+      const f=document.createElement('iframe');
+      f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;
+      f.referrerPolicy='strict-origin-when-cross-origin';
+      const ld=document.createElement('div');ld.className='loading';ld.textContent='Video yuklanmoqda…';box.appendChild(ld);
+      if(/^https?:$/.test(location.protocol)){
+        f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin='+encodeURIComponent(location.origin);
+        f.onload=()=>ld.remove();box.appendChild(f);
+      }else{
+        let ok=false;
+        const on=ev=>{if(ev.source===f.contentWindow&&ev.data&&ev.data.ytwrap==='ready'){ok=true;ld.remove();}};
+        addEventListener('message',on);
+        f.src=YT_WRAP+'?v='+encodeURIComponent(id);box.appendChild(f);
+        setTimeout(()=>{removeEventListener('message',on);if(ok)return;
+          f.remove();ld.remove();
+          const n=vnote(box,'<b>Video shu oynada ochilmadi</b><span>Taqdimot fayl sifatida ochilgan. Videoni YouTube oynasida koʻring — u sizning internetingiz orqali ishlaydi.</span><button class="btn">▶ Videoni ochish</button>');
+          n.querySelector('button').onclick=ev=>{ev.stopPropagation();openYT(id);};
+        },6000);
+      }
+    });
+  });
+
+  /* 3) Editorial qatlam: tekstura, jurnal satrlari, yulduzchalar, rasmlar */
+  const SP='<svg viewBox="0 0 20 20"><path d="M10 0C10.6 6.5 13.5 9.4 20 10C13.5 10.6 10.6 13.5 10 20C9.4 13.5 6.5 10.6 0 10C6.5 9.4 9.4 6.5 10 0Z" fill="currentColor"/></svg>';
+  const pos=[[8,22],[46,10],[90,16],[70,88],[96,62],[30,92]];
+  const IMG=n=>'url("'+(ID&&ID[n]?ID[n]:'img/v2/'+n+'.jpg')+'")';
+  const FB=f=>'';
+  let ph=0;
+  slides.forEach((sl,i)=>{
+    const g=document.createElement('div');g.className='grain';sl.prepend(g);
+    const m=document.createElement('div');m.className='mast';m.innerHTML='<span>O‘zbekiston · 2026</span><span>Taqdimot</span>';sl.appendChild(m);
+    const f=document.createElement('div');f.className='foot';
+    f.innerHTML='<span>Mavzu:<b>Milliy manfaat va global muammolar</b></span><span style="text-align:right">Sahifa:<b>'+String(i+1).padStart(2,'0')+' / '+total+'</b></span>';sl.appendChild(f);
+    if(!sl.classList.contains('light')){
+      pos.slice(0,sl.classList.contains('section')||sl.classList.contains('cover')?6:3).forEach((p,k)=>{
+        const s=document.createElement('div');s.className='spark';s.innerHTML=SP;
+        s.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;--sd:'+(k*0.55)+'s;width:'+(8+k%3*5)+'px;height:'+(8+k%3*5)+'px';sl.appendChild(s);
+      });
+    }
+    const img=sl.dataset.img;
+    if(sl.classList.contains('cover')){
+      const b=document.createElement('div');b.className='bgphoto';b.innerHTML='<i></i>';sl.prepend(b);
+      if(img)b.firstChild.style.backgroundImage=IMG(img)+FB('earth-hd.jpg');
+    }else if(sl.classList.contains('section')){
+      ph++;const fig=document.createElement('div');fig.className='photo p'+(((ph-1)%4)+1);fig.innerHTML='<i></i><div class="thumb"></div>';sl.appendChild(fig);
+      if(img){fig.firstChild.style.backgroundImage=IMG(img)+FB('earth-hd-bw.jpg');fig.firstChild.style.backgroundPosition='center';
+        fig.querySelector('.thumb').style.backgroundImage=IMG(img);fig.querySelector('.thumb').style.backgroundSize='cover';}
+    }
+    if(sl.classList.contains('quiz')){const h=document.createElement('div');h.className='hintk';h.textContent='Javobni bosing yoki A, B, C, D tugmasini bosing';sl.appendChild(h);}
+  });
+
+  /* 4) Har xil kirish animatsiyalari: har slayd o'z «mavzusi» bilan */
+  const THEMES=[
+    {},
+    {pop:'flipX',up:'skewIn',left:'clipL',right:'clipR',blur:'zoomOut'},
+    {pop:'zoomOut',up:'drop',left:'tiltL',right:'tiltR',fade:'riseBlur'},
+    {pop:'swing',up:'riseBlur',left:'skewIn',right:'clipR'},
+  ];
+  slides.forEach((sl,i)=>{
+    const th=THEMES[i%THEMES.length];
+    sl.dataset.h=String(i%3);
+    sl.querySelectorAll('.a').forEach(el=>{
+      const an=(el.style.getPropertyValue('--an')||'up').trim();
+      if(th[an])el.style.setProperty('--an',th[an]);
+    });
+  });
+
+  /* 5) Slaydlar o'rtasidagi o'tishlar: har xil */
+  const POOL=['wipe','iris','push','diag','zoom','split','flip','blinds'];
+  function trFor(sl,i){
+    if(sl.dataset.tr)return sl.dataset.tr;
+    if(sl.classList.contains('cover'))return 'zoom';
+    if(sl.classList.contains('section'))return ['iris','split','diag'][i%3];
+    if(sl.classList.contains('quiz'))return ['push','flip'][i%2];
+    return POOL[i%POOL.length];
+  }
+  const curtain=document.getElementById('curtain');
+  let lastPt=null;
+  function go(n){
+    n=Math.max(0,Math.min(total-1,n));
+    if(n===cur&&slides[cur].classList.contains('active'))return;
+    const fwd=n>=cur,old=slides[cur],sl=slides[n],tr=reduce?'fade':trFor(sl,n);
+    slides.forEach(x=>{x.classList.remove('leaving','entering');[...x.classList].filter(c=>c.startsWith('tr-')).forEach(c=>x.classList.remove(c));});
+    old.style.setProperty('--lx',fwd?'-8%':'8%');
+    old.classList.remove('active');old.classList.add('leaving','tr-'+tr);stopVideo(old);
+    setTimeout(()=>old.classList.remove('leaving','tr-'+tr),1050);
+    cur=n;
+    sl.style.setProperty('--enter',fwd?'wipeL':'wipeR');
+    sl.style.setProperty('--py',fwd?'100%':'-100%');old.style.setProperty('--pyo',fwd?'-30%':'30%');
+    sl.style.setProperty('--fo',fwd?'right':'left');sl.style.setProperty('--fr',fwd?'70deg':'-70deg');
+    const pt=lastPt||{x:fwd?92:8,y:88};lastPt=null;
+    sl.style.setProperty('--ox',pt.x+'%');sl.style.setProperty('--oy',pt.y+'%');
+    void sl.offsetWidth;
+    sl.classList.add('active','entering','tr-'+tr);
+    setTimeout(()=>sl.classList.remove('entering','tr-'+tr),1050);
+    curtain.classList.remove('go');void curtain.offsetWidth;
+    if(tr==='wipe'){curtain.style.setProperty('--cur',fwd?'curL':'curR');curtain.classList.add('go');}
+    animateCounts(sl);letterbox(sl);
+    document.getElementById('counter').textContent=(cur+1)+' / '+total;
+    document.getElementById('progress').style.width=((cur+1)/total*100)+'%';
+    history.replaceState(null,'','#'+(cur+1));
+    const nx=slides[cur+1];if(nx&&nx.dataset.img&&!ID){const im=new Image();im.src='img/v2/'+nx.dataset.img+'.jpg';}
+  }
+
+  /* 6) Test: variant bosilganda to'g'ri javob ko'rinadi */
+  let score=0;
+  const quizzes=[...document.querySelectorAll('.quiz')],QT=quizzes.length;
+  function answer(q,i){
+    if(q.classList.contains('done'))return;
+    const ok=parseInt(q.dataset.correct),opts=[...q.querySelectorAll('.opt')];
+    q.classList.add('done');opts[ok].classList.add('ok');
+    if(i===ok)score++;else opts[i].classList.add('bad');
+    document.querySelectorAll('.sc').forEach(s=>s.textContent=score);
+    const answered=quizzes.filter(x=>x.classList.contains('done')).length;
+    if(answered===QT){
+      const fin=document.querySelector('.final');
+      const msg=score>=QT-1?'A’lo natija!':score>=Math.ceil(QT*.6)?'Yaxshi natija.':'Mavzuni yana bir bor takrorlash tavsiya etiladi.';
+      fin.textContent='Yakuniy natija: '+score+' / '+QT+' — '+msg;fin.classList.add('show');
+    }
+  }
+  quizzes.forEach(q=>[...q.querySelectorAll('.opt')].forEach((o,i)=>o.addEventListener('click',e=>{e.stopPropagation();answer(q,i);})));
+
+  document.getElementById('next').onclick=()=>go(cur+1);
+  document.getElementById('prev').onclick=()=>go(cur-1);
+  function toggleFS(){
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+    else{document.exitFullscreen&&document.exitFullscreen()}
+  }
+  document.getElementById('fs').onclick=toggleFS;
+  document.addEventListener('keydown',e=>{
+    const k=e.key;
+    if(slides[cur].classList.contains('quiz')&&/^[a-dA-D1-4]$/.test(k)){const i='abcd1234'.indexOf(k.toLowerCase())%4;answer(slides[cur],i);return;}
+    if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+    else if(k==='Home')go(0);
+    else if(k==='End')go(total-1);
+    else if(k==='f'||k==='F')toggleFS();
+  });
+  /* sichqoncha bilan bosilgan joydan doira bo'lib ochilish uchun */
+  document.getElementById('ui').addEventListener('pointerdown',e=>{lastPt={x:e.clientX/innerWidth*100,y:e.clientY/innerHeight*100};});
+  let tx=null;
+  document.addEventListener('touchstart',e=>{document.body.classList.add('touch');tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
+
+  const start=parseInt((location.hash||'#1').slice(1))-1;
+  cur=isNaN(start)?0:Math.max(0,Math.min(total-1,start));
+  slides[cur].classList.add('active');animateCounts(slides[cur]);letterbox(slides[cur]);
+  document.getElementById('counter').textContent=(cur+1)+' / '+total;
+  document.getElementById('progress').style.width=((cur+1)/total*100)+'%';
+})();
+</script>
+</body>
+</html>
