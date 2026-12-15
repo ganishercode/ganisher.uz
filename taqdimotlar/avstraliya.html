@@ -45,6 +45,15 @@ box-shadow:inset 0 2px 1px #fff,inset 0 -5px 8px rgba(0,0,0,.08),0 0 0 1px #d6d6
 transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
 .card3 svg use{filter:drop-shadow(0 1px 0 #6b6b6b) drop-shadow(0 1.5px 0 #3a3a3a) drop-shadow(0 3px 2px rgba(0,0,0,.35))}
 /* ICONS-3D:end */
+.sx{cursor:help;text-decoration:underline dotted rgba(214,40,57,.85);text-decoration-thickness:max(2px,.07em);text-underline-offset:.14em}
+.sx:hover{color:var(--red)}
+.tx{cursor:help;text-decoration:underline dashed var(--blue);text-decoration-thickness:max(2px,.07em);text-underline-offset:.16em}
+.tx:hover{color:var(--blue)}
+.chart[data-s],.stamp[data-s]{cursor:help}
+.chart[data-s]:hover{outline:1.5px dashed #c4c4c0;outline-offset:8px;border-radius:6px}
+.src a,.refs a{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
+.src a:hover,.refs a:hover{color:var(--red)}
+.flip .sx,.flip .tx{text-decoration:none}
 </style>
 </head>
 <body>
@@ -95,11 +104,11 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
   <p class="A k abs" style="left:64px;top:104px;font-size:70px">Butun bir qitʼa —</p>
   <p class="A k abs red" style="left:64px;top:176px;font-size:70px;--d:.3s">bitta davlat</p>
   <div class="abs fu" style="left:450px;top:236px;width:400px;--d:.3s"><div class="cut map"><img src="assets/gl/aus.svg" alt=""></div><span class="pin" data-l="Kanberra — poytaxt" style="left:72.84%;top:56.29%"></span></div>
-  <div class="fact fx" style="left:70px;top:330px;--d:.8s"><span class="dash"><p class="A">7,69 mln km²</p></span><p class="O">maydon · dunyoda 6-oʻrin</p></div>
-  <div class="fact fx" style="left:120px;top:480px;--d:1s"><span class="dash"><p class="A">27,2 mln</p></span><p class="O">aholi, 2024</p></div>
-  <div class="fact fx" style="left:960px;top:300px;--d:1.2s"><span class="dash"><p class="A">6 + 2</p></span><p class="O">shtat + ichki hudud</p></div>
-  <div class="fact fx" style="left:990px;top:450px;--d:1.4s"><span class="dash"><p class="A">AUD</p></span><p class="O">Avstraliya dollari</p></div>
-  <p class="src">Manba: Geoscience Australia; Jahon banki, WDI (aholi, 2024)</p>
+  <div class="fact fx" style="left:70px;top:330px;--d:.8s"><span class="dash"><p class="A"><span class="sx" data-s="area">7,69 mln km²</span></p></span><p class="O"><span class="sx" data-s="area">maydon · dunyoda 6-oʻrin</span></p></div>
+  <div class="fact fx" style="left:120px;top:480px;--d:1s"><span class="dash"><p class="A"><span class="sx" data-s="pop">27,2 mln</span></p></span><p class="O">aholi, 2024</p></div>
+  <div class="fact fx" style="left:960px;top:300px;--d:1.2s"><span class="dash"><p class="A"><span class="sx" data-s="states">6 + 2</span></p></span><p class="O"><span class="tx" data-t="fed">shtat + ichki hudud</span></p></div>
+  <div class="fact fx" style="left:990px;top:450px;--d:1.4s"><span class="dash"><p class="A"><span class="tx" data-t="aud">AUD</span></p></span><p class="O">Avstraliya dollari</p></div>
+  <p class="src">Manba: <a href="https://www.ga.gov.au/scientific-topics/national-location-information/geography/areas-of-australia" target="_blank" rel="noopener">Geoscience Australia</a>; <a href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AU" target="_blank" rel="noopener">Jahon banki, WDI (aholi, 2024)</a></p>
   <aside class="notes"><p>Avstraliya Janubiy yarim sharda, Hind va Tinch okeanlari orasida joylashgan va butun bir qitʼani egallaydi. Maydoni qariyb 7,69 million kvadrat kilometr — dunyoda 6-oʻrin.</p><p>Poytaxti Kanberra, eng yirik shaharlari Sidney va Melburn. 2024-yilda aholisi 27,2 million kishi. Federatsiya 6 shtat va 2 ichki hududdan iborat, valyutasi — Avstraliya dollari.</p></aside>
 </section>
 
@@ -107,23 +116,23 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
 <section class="slide">
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">01 · Siyosiy tizim va iqtisodiy model</span>
   <p class="A k abs" style="left:64px;top:104px;font-size:64px">Uch soʻz bilan: <span class="red">monarxiya, federatsiya, bozor</span></p>
-  <div class="card3 fu" style="left:64px;--d:.4s"><svg viewBox="0 0 64 64"><use href="#s-crown"/></svg><p class="O">Parlamentar monarxiya</p><p>Davlat boshligʻi — Britaniya monarxi, uni general-gubernator vakil qiladi. Real hokimiyat — Bosh vazir boshchiligidagi hukumatda.</p></div>
-  <div class="card3 fu" style="left:475px;--d:.6s"><svg viewBox="0 0 64 64"><use href="#s-fed"/></svg><p class="O">Federatsiya</p><p>6 shtat va 2 ichki hudud. Har bir shtatning oʻz parlamenti va hukumati bor; mudofaa, valyuta va tashqi siyosat — federal markazda.</p></div>
-  <div class="card3 fu" style="left:886px;--d:.8s"><svg viewBox="0 0 64 64"><use href="#s-ship"/></svg><p class="O">Ochiq bozor iqtisodiyoti</p><p>YaIMning katta qismi xizmatlarda yaratiladi; eksport esa temir rudasi, koʻmir, gaz, oltin hamda taʼlim va turizmga tayanadi. G20 va OECD aʼzosi.</p></div>
+  <div class="card3 fu" style="left:64px;--d:.4s"><svg viewBox="0 0 64 64"><use href="#s-crown"/></svg><p class="O"><span class="tx" data-t="monarx">Parlamentar monarxiya</span></p><p>Davlat boshligʻi — Britaniya monarxi, uni <span class="tx" data-t="gg">general-gubernator</span> vakil qiladi. Real hokimiyat — <span class="tx" data-t="pm">Bosh vazir</span> boshchiligidagi hukumatda.</p></div>
+  <div class="card3 fu" style="left:475px;--d:.6s"><svg viewBox="0 0 64 64"><use href="#s-fed"/></svg><p class="O"><span class="tx" data-t="fed">Federatsiya</span></p><p><span class="sx" data-s="states">6 shtat va 2 ichki hudud</span>. Har bir shtatning oʻz parlamenti va hukumati bor; mudofaa, valyuta va tashqi siyosat — federal markazda.</p></div>
+  <div class="card3 fu" style="left:886px;--d:.8s"><svg viewBox="0 0 64 64"><use href="#s-ship"/></svg><p class="O"><span class="tx" data-t="ochiq">Ochiq bozor iqtisodiyoti</span></p><p><span class="tx" data-t="yaim">YaIM</span>ning <span class="sx" data-s="srv">66 % i xizmatlarda</span> yaratiladi; eksport esa <span class="sx" data-s="expmix">temir rudasi, koʻmir, gaz, oltin hamda taʼlim va turizmga</span> tayanadi. <span class="tx" data-t="g20">G20</span> va <span class="tx" data-t="oecd">OECD</span> aʼzosi.</p></div>
   <aside class="notes"><p>Avstraliya — federativ parlamentar konstitutsiyaviy monarxiya. Davlat boshligʻi Britaniya monarxi boʻlsa ham, amalda hokimiyat parlament va Bosh vazir hukumati qoʻlida.</p><p>Iqtisodiy modeli — rivojlangan ochiq bozor iqtisodiyoti: ichkarida xizmatlar ustun, tashqi bozorda esa xomashyo eksporti hal qiluvchi.</p></aside>
 </section>
 
 <!-- 5 -->
 <section class="slide" id="s2">
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">02 · Makroiqtisodiyot</span>
-  <p class="O k abs" style="left:70px;top:150px;font-size:34px">Avstraliya YaIMi, 2024</p>
-  <p class="A abs fx" style="left:60px;top:200px;font-size:230px;line-height:.9;--d:.4s">$<span data-count="1.76" data-dec="2">1,76</span></p>
+  <p class="O k abs" style="left:70px;top:150px;font-size:34px">Avstraliya <span class="tx" data-t="yaim">YaIMi</span>, 2024</p>
+  <p class="A abs fx" style="left:60px;top:200px;font-size:230px;line-height:.9;--d:.4s"><span class="sx" data-s="gdp24">$<span data-count="1.76" data-dec="2">1,76</span></span></p>
   <p class="A k abs red" style="left:70px;top:420px;font-size:84px;--d:.8s">trillion</p>
-  <p class="O k abs" style="left:74px;top:530px;font-size:26px;--d:1.1s">jon boshiga — <span class="red">$64 610</span></p>
+  <p class="O k abs" style="left:74px;top:530px;font-size:26px;--d:1.1s">jon boshiga — <span class="red sx" data-s="gdppc">$64 610</span></p>
   <div class="abs cut fr" style="left:720px;top:150px;width:400px;--d:.3s"><svg viewBox="0 0 300 150"><use href="#s-bills"/></svg></div>
   <div class="abs cut fu" style="left:820px;top:370px;width:190px;--d:.6s"><svg viewBox="0 0 200 200"><use href="#s-coin"/></svg></div>
   <div class="abs cut fu" style="left:1000px;top:450px;width:120px;--d:.8s;filter:blur(3px) drop-shadow(0 18px 16px rgba(0,0,0,.28))"><svg viewBox="0 0 200 200"><use href="#s-coin"/></svg></div>
-  <p class="src">Manba: Jahon banki, World Development Indicators (2026-yil noyabr yangilanishi)</p>
+  <p class="src">Manba: <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=AU" target="_blank" rel="noopener">Jahon banki, World Development Indicators</a> (2026-yil noyabr yangilanishi)</p>
   <aside class="notes"><p>2024-yilda Avstraliyaning nominal YaIMi 1,76 trillion dollarni tashkil etdi. Aholi jon boshiga bu 64 610 dollar.</p><p>2020-yilda YaIM 1,33 trillion dollar edi, yaʼni toʻrt yilda qariyb uchdan bir qismga oshdi.</p></aside>
 </section>
 
@@ -131,61 +140,61 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
 <section class="slide">
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">02 · YaIM dinamikasi</span>
   <p class="A k abs" style="left:64px;top:104px;font-size:58px">Pandemiyadan keyin — <span class="red">tez tiklanish</span></p>
-  <p class="O abs fx" style="left:70px;top:196px;font-size:17px;color:#555;--d:.3s">Nominal YaIM, mlrd AQSH $</p>
-  <svg class="chart" data-chart="gdp" viewBox="0 0 640 400" style="left:60px;top:230px;width:640px;height:400px"></svg>
-  <p class="O abs fx" style="left:770px;top:196px;font-size:17px;color:#555;--d:.4s">Real oʻsish, %</p>
-  <svg class="chart" data-chart="growth" viewBox="0 0 460 400" style="left:760px;top:230px;width:460px;height:400px"></svg>
-  <p class="src">Manba: Jahon banki, WDI</p>
+  <p class="O abs fx" style="left:70px;top:196px;font-size:17px;color:#555;--d:.3s"><span class="tx" data-t="yaim">Nominal YaIM</span>, mlrd AQSH $</p>
+  <svg class="chart" data-s="ch-gdp" data-chart="gdp" viewBox="0 0 640 400" style="left:60px;top:230px;width:640px;height:400px"></svg>
+  <p class="O abs fx" style="left:770px;top:196px;font-size:17px;color:#555;--d:.4s"><span class="tx" data-t="real">Real oʻsish</span>, %</p>
+  <svg class="chart" data-s="ch-growth" data-chart="growth" viewBox="0 0 460 400" style="left:760px;top:230px;width:460px;height:400px"></svg>
+  <p class="src">Manba: Jahon banki, WDI — <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=AU" target="_blank" rel="noopener">YaIM</a>, <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=AU" target="_blank" rel="noopener">real oʻsish</a></p>
   <aside class="notes"><p>2020-yilda Avstraliya iqtisodiyoti 0,1 foizga qisqardi. 2022-yilda esa oʻsish 4,3 foizga yetdi — bu pandemiyadan keyingi tiklanish va xomashyo narxlarining keskin oʻsishi natijasi.</p><p>2024-yilda yuqori foiz stavkalari tufayli oʻsish 1,4 foizgacha sekinlashdi.</p></aside>
 </section>
 
 <!-- 7 -->
 <section class="slide">
   <span class="tag r abs fx" style="left:64px;top:60px;--d:.1s">02 · Narxlar va ish oʻrinlari</span>
-  <p class="A k abs" style="left:64px;top:104px;font-size:58px">2022: inflyatsiya <span class="red">6,6 %</span>, ishsizlik <span class="red">3,7 %</span></p>
+  <p class="A k abs" style="left:64px;top:104px;font-size:58px">2022: <span class="tx" data-t="infl">inflyatsiya</span> <span class="red sx" data-s="infl">6,6 %</span>, <span class="tx" data-t="ishsiz">ishsizlik</span> <span class="red sx" data-s="unemp">3,7 %</span></p>
   <div class="leg fx" style="left:70px;top:200px;--d:.3s"><span><i style="background:var(--red)"></i>Inflyatsiya, %</span><span><i style="background:#111"></i>Ishsizlik, %</span></div>
-  <svg class="chart" data-chart="inflUnemp" viewBox="0 0 760 380" style="left:60px;top:240px;width:760px;height:380px"></svg>
-  <div class="abs fx" style="left:880px;top:270px;width:330px;--d:.9s"><span class="dash"><p class="O" style="font-size:22px">Narxlar oʻsdi →</p></span><p class="small" style="margin-top:12px">Energetika va xomashyo qimmatlashdi, Zaxira banki stavkani 0,1 % dan 4,35 % gacha koʻtardi.</p></div>
-  <div class="abs fx" style="left:880px;top:460px;width:330px;--d:1.2s"><span class="dash"><p class="O" style="font-size:22px">← Ish oʻrinlari koʻpaydi</p></span><p class="small" style="margin-top:12px">Ishsizlik soʻnggi oʻn yilliklardagi eng past darajaga tushdi.</p></div>
-  <p class="src">Manba: Jahon banki, WDI (CPI va XMT modeli boʻyicha ishsizlik)</p>
+  <svg class="chart" data-s="ch-iu" data-chart="inflUnemp" viewBox="0 0 760 380" style="left:60px;top:240px;width:760px;height:380px"></svg>
+  <div class="abs fx" style="left:880px;top:270px;width:330px;--d:.9s"><span class="dash"><p class="O" style="font-size:22px">Narxlar oʻsdi →</p></span><p class="small" style="margin-top:12px">Energetika va xomashyo qimmatlashdi, <span class="tx" data-t="rba">Zaxira banki</span> stavkani <span class="sx" data-s="rba">0,1 % dan 4,35 % gacha</span> koʻtardi.</p></div>
+  <div class="abs fx" style="left:880px;top:460px;width:330px;--d:1.2s"><span class="dash"><p class="O" style="font-size:22px">← Ish oʻrinlari koʻpaydi</p></span><p class="small" style="margin-top:12px">Ishsizlik <span class="sx" data-s="unemp">soʻnggi oʻn yilliklardagi eng past darajaga</span> tushdi.</p></div>
+  <p class="src">Manba: Jahon banki, WDI (<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=AU" target="_blank" rel="noopener">CPI</a> va <a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=AU" target="_blank" rel="noopener">XMT modeli boʻyicha ishsizlik</a>); <a href="https://www.rba.gov.au/statistics/cash-rate/" target="_blank" rel="noopener">RBA — cash rate</a></p>
   <aside class="notes"><p>2022-yilda global narxlar oʻsishi Avstraliyaga ham taʼsir qildi: inflyatsiya 6,6 foizga chiqdi. Bunga javoban Zaxira banki asosiy stavkani bosqichma-bosqich oshirdi va 2024-yilga kelib inflyatsiya 3,2 foizgacha pasaydi.</p><p>Shu bilan birga ishsizlik 2020-yildagi 6,4 foizdan 2022–2023-yillarda 3,7 foizgacha tushdi.</p></aside>
 </section>
 
 <!-- 8 -->
 <section class="slide">
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">02 · Davlat qarzi va reyting</span>
-  <p class="A k abs" style="left:64px;top:104px;font-size:58px">Qarz kamaydi, reyting — <span class="red">AAA</span></p>
-  <p class="O abs fx" style="left:70px;top:196px;font-size:17px;color:#555;--d:.3s">Davlat yalpi qarzi, YaIMga %</p>
-  <svg class="chart" data-chart="debt" viewBox="0 0 600 400" style="left:60px;top:230px;width:600px;height:400px"></svg>
-  <div class="stamp fx" style="left:720px;top:240px;--d:.7s"><div><b>AAA</b><span>S&amp;P Global</span></div></div>
-  <div class="stamp red fx" style="left:930px;top:200px;--d:.9s;transform:rotate(8deg)"><div><b>Aaa</b><span>Moodyʼs</span></div></div>
-  <div class="stamp fx" style="left:850px;top:430px;--d:1.1s;transform:rotate(-4deg)"><div><b>AAA</b><span>Fitch</span></div></div>
-  <p class="src">Manba: XVF, World Economic Outlook (FRED orqali); Avstraliya Gʻaznachiligi — S&amp;P 06.08.2026, Moodyʼs 18.08.2026, Fitch 09.10.2026</p>
-  <aside class="notes"><p>Pandemiya yillarida davlat qarzi YaIMning 57 foiziga yetdi, 2024-yilda esa qariyb 50 foizgacha kamaydi.</p><p>Uchala yirik reyting agentligi — S&amp;P, Moodyʼs va Fitch — 2026-yilda ham Avstraliyaga eng yuqori AAA reytingini «barqaror» prognoz bilan tasdiqladi. Dunyoda bunday reytingga ega davlatlar 10 tadan kam.</p></aside>
+  <p class="A k abs" style="left:64px;top:104px;font-size:58px">Qarz kamaydi, reyting — <span class="red tx" data-t="aaa">AAA</span></p>
+  <p class="O abs fx" style="left:70px;top:196px;font-size:17px;color:#555;--d:.3s"><span class="tx" data-t="qarz">Davlat yalpi qarzi</span>, YaIMga %</p>
+  <svg class="chart" data-s="ch-debt" data-chart="debt" viewBox="0 0 600 400" style="left:60px;top:230px;width:600px;height:400px"></svg>
+  <div class="stamp fx" data-s="sp" style="left:720px;top:240px;--d:.7s"><div><b>AAA</b><span>S&amp;P Global</span></div></div>
+  <div class="stamp red fx" data-s="moodys" style="left:930px;top:200px;--d:.9s;transform:rotate(8deg)"><div><b>Aaa</b><span>Moodyʼs</span></div></div>
+  <div class="stamp fx" data-s="fitch" style="left:850px;top:430px;--d:1.1s;transform:rotate(-4deg)"><div><b>AAA</b><span>Fitch</span></div></div>
+  <p class="src">Manba: <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/AUS" target="_blank" rel="noopener">XVF, World Economic Outlook (DataMapper)</a>; Avstraliya Gʻaznachiligi — <a href="https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/sp-global-reaffirms-aaa-credit-rating" target="_blank" rel="noopener">S&amp;P 06.08.2026</a>, <a href="https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/moodys-reaffirms-aaa-credit-rating" target="_blank" rel="noopener">Moodyʼs 18.08.2026</a>, <a href="https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/another-ratings-agency-affirms-australias-aaa-credit" target="_blank" rel="noopener">Fitch 09.10.2026</a></p>
+  <aside class="notes"><p>Pandemiya yilida davlat qarzi YaIMning qariyb 57 foiziga yetdi, 2023-yilda 49 foizgacha kamaydi, 2024-yilda esa 51 foiz atrofida boʻldi.</p><p>Uchala yirik reyting agentligi — S&amp;P, Moodyʼs va Fitch — 2026-yilda ham Avstraliyaga eng yuqori AAA reytingini «barqaror» prognoz bilan tasdiqladi. Dunyoda bunday reytingga ega davlatlar 10 tadan kam.</p></aside>
 </section>
 
 <!-- 9 -->
 <section class="slide" id="s3">
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">03 · Tashqi savdo</span>
-  <p class="A k abs" style="left:64px;top:104px;font-size:58px">Eksport importdan har yili <span class="red">koʻp</span></p>
+  <p class="A k abs" style="left:64px;top:104px;font-size:58px">Eksport importdan har yili <span class="red tx" data-t="savdo">koʻp</span></p>
   <div class="leg fx" style="left:70px;top:200px;--d:.3s"><span><i style="background:#111"></i>Eksport</span><span><i style="background:#a9a9a5"></i>Import</span><span style="color:#555">mlrd AQSH $</span></div>
-  <svg class="chart" data-chart="trade" viewBox="0 0 700 400" style="left:60px;top:232px;width:700px;height:400px"></svg>
+  <svg class="chart" data-s="ch-trade" data-chart="trade" viewBox="0 0 700 400" style="left:60px;top:232px;width:700px;height:400px"></svg>
   <p class="O abs fx" style="left:830px;top:212px;font-size:20px;--d:.6s">Top-3 savdo hamkori, 2024</p>
-  <div class="abs fx" style="left:830px;top:256px;--d:.8s"><span class="dash"><p class="A" style="font-size:44px">1. Xitoy</p></span><p class="small">≈ 312 mlrd AUD · eksportning ~30 %</p></div>
-  <div class="abs fx" style="left:830px;top:376px;--d:1s"><span class="dash"><p class="A" style="font-size:40px">2. AQSH</p></span><p class="small">≈ 134 mlrd AUD</p></div>
-  <div class="abs fx" style="left:830px;top:486px;--d:1.2s"><span class="dash"><p class="A" style="font-size:40px">3. Yaponiya</p></span><p class="small">≈ 108 mlrd AUD</p></div>
-  <p class="src">Manba: Jahon banki, WDI (tovar va xizmatlar); DFAT va ABS (hamkorlar, 2024)</p>
-  <aside class="notes"><p>Avstraliya eksporti 2020-yildagi 319 milliard dollardan 2023-yilda 463 milliard dollarga yetdi — asosan temir ruda, koʻmir va gaz narxlari hisobiga. Savdo balansi besh yil davomida profitsitda qoldi.</p><p>Eng yirik hamkor — Xitoy: ikki tomonlama savdo qariyb 312 milliard Avstraliya dollari. Undan keyin AQSH va Yaponiya.</p></aside>
+  <div class="abs fx" style="left:830px;top:256px;--d:.8s"><span class="dash"><p class="A" style="font-size:44px">1. Xitoy</p></span><p class="small"><span class="sx" data-s="china">≈ 312 mlrd AUD · eksportning ~30 %</span></p></div>
+  <div class="abs fx" style="left:830px;top:376px;--d:1s"><span class="dash"><p class="A" style="font-size:40px">2. AQSH</p></span><p class="small"><span class="sx" data-s="usa">≈ 133 mlrd AUD</span></p></div>
+  <div class="abs fx" style="left:830px;top:486px;--d:1.2s"><span class="dash"><p class="A" style="font-size:40px">3. Yaponiya</p></span><p class="small"><span class="sx" data-s="japan">≈ 108 mlrd AUD</span></p></div>
+  <p class="src">Manba: Jahon banki, WDI (<a href="https://data.worldbank.org/indicator/NE.EXP.GNFS.CD?locations=AU" target="_blank" rel="noopener">eksport</a>, <a href="https://data.worldbank.org/indicator/NE.IMP.GNFS.CD?locations=AU" target="_blank" rel="noopener">import</a>); <a href="https://www.abs.gov.au/statistics/economy/international-trade/international-trade-supplementary-information-calendar-year/2024" target="_blank" rel="noopener">ABS, 2024 (hamkorlar)</a>; <a href="https://www.dfat.gov.au/geo/china/china-country-brief" target="_blank" rel="noopener">DFAT</a></p>
+  <aside class="notes"><p>Avstraliya eksporti 2020-yildagi 319 milliard dollardan 2023-yilda 463 milliard dollarga yetdi — asosan temir ruda, koʻmir va gaz narxlari hisobiga. Savdo balansi besh yil davomida profitsitda qoldi.</p><p>Eng yirik hamkor — Xitoy: ikki tomonlama savdo qariyb 312 milliard Avstraliya dollari. Undan keyin AQSH (133 milliard) va Yaponiya (108 milliard).</p></aside>
 </section>
 
 <!-- 10 -->
 <section class="slide">
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">03 · Investitsiyalar</span>
-  <p class="A k abs" style="left:64px;top:104px;font-size:58px">Toʻgʻridan-toʻgʻri xorijiy investitsiya</p>
-  <svg class="chart" data-chart="fdi" viewBox="0 0 760 420" style="left:60px;top:210px;width:760px;height:420px"></svg>
+  <p class="A k abs" style="left:64px;top:104px;font-size:58px"><span class="tx" data-t="txi">Toʻgʻridan-toʻgʻri xorijiy investitsiya</span></p>
+  <svg class="chart" data-s="ch-fdi" data-chart="fdi" viewBox="0 0 760 420" style="left:60px;top:210px;width:760px;height:420px"></svg>
   <div class="abs cut fr" style="left:880px;top:210px;width:290px;--d:.4s"><svg viewBox="0 0 300 150"><use href="#s-bills"/></svg></div>
-  <div class="abs fx" style="left:890px;top:420px;width:320px;--d:.9s"><p class="A" style="font-size:64px">$<span data-count="54" data-dec="0">54</span> mlrd</p><p class="small">2024-yilda Avstraliyaga kirgan TXI — 2020-yilga nisbatan 3 baravar koʻp</p></div>
-  <p class="src">Manba: Jahon banki, WDI (TXI, sof kirim, mlrd AQSH $)</p>
+  <div class="abs fx" style="left:890px;top:420px;width:320px;--d:.9s"><p class="A" style="font-size:64px"><span class="sx" data-s="fdi">$<span data-count="54" data-dec="0">54</span> mlrd</span></p><p class="small">2024-yilda Avstraliyaga kirgan <span class="tx" data-t="txi">TXI</span> — 2020-yilga nisbatan <span class="sx" data-s="fdi">3 baravar koʻp</span></p></div>
+  <p class="src">Manba: <a href="https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=AU" target="_blank" rel="noopener">Jahon banki, WDI (TXI, sof kirim, mlrd AQSH $)</a></p>
   <aside class="notes"><p>Xorijiy investorlar Avstraliyaga 2020-yilda 18 milliard dollar, 2024-yilda esa 54 milliard dollar kiritdi. 2022-yildagi 68,7 milliard dollar — konchilik va energetika sohasidagi yirik bitimlar natijasi.</p></aside>
 </section>
 
@@ -193,13 +202,13 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
 <section class="slide" id="s4">
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">04 · Moliyaviy bozor, 2024</span>
   <p class="A k abs" style="left:64px;top:104px;font-size:58px">Moliya — <span class="red">uch raqamda</span></p>
-  <div class="abs big3 fu" style="left:70px;top:260px;--d:.3s"><span class="dash"><p class="A"><span data-count="98.9" data-dec="1">98,9</span> %</p></span><p class="O">fond birjasi kapitallashuvi, YaIMga</p></div>
-  <div class="abs big3 fu" style="left:500px;top:260px;--d:.5s"><span class="dash"><p class="A">1,515</p></span><p class="O">AUD — 1 AQSH dollari uchun (oʻrtacha)</p></div>
-  <div class="abs big3 fu" style="left:900px;top:260px;--d:.7s"><span class="dash"><p class="A">$<span data-count="60.4" data-dec="1">60,4</span> mlrd</p></span><p class="O">xalqaro zaxiralar</p></div>
+  <div class="abs big3 fu" style="left:70px;top:260px;--d:.3s"><span class="dash"><p class="A"><span class="sx" data-s="mcap"><span data-count="98.9" data-dec="1">98,9</span> %</span></p></span><p class="O"><span class="tx" data-t="kap">fond birjasi kapitallashuvi</span>, YaIMga</p></div>
+  <div class="abs big3 fu" style="left:500px;top:260px;--d:.5s"><span class="dash"><p class="A"><span class="sx" data-s="fx">1,515</span></p></span><p class="O"><span class="tx" data-t="aud">AUD</span> — 1 AQSH dollari uchun (oʻrtacha)</p></div>
+  <div class="abs big3 fu" style="left:900px;top:260px;--d:.7s"><span class="dash"><p class="A"><span class="sx" data-s="res">$<span data-count="60.4" data-dec="1">60,4</span> mlrd</span></p></span><p class="O"><span class="tx" data-t="zaxira">xalqaro zaxiralar</span></p></div>
   <div class="ring" style="left:520px;top:450px;width:150px;height:150px"></div>
   <div class="abs cut fu" style="left:540px;top:470px;width:110px;--d:.9s"><svg viewBox="0 0 200 200"><use href="#s-coin"/></svg></div>
-  <p class="small abs fx" style="left:700px;top:520px;width:500px;--d:1.1s">Avstraliya dollari erkin suzuvchi valyuta: 2021-yildagi 1,33 dan 2024-yilda 1,52 gacha zaiflashdi — bu eksportchilar uchun foydali.</p>
-  <p class="src">Manba: Jahon banki, WDI</p>
+  <p class="small abs fx" style="left:700px;top:520px;width:500px;--d:1.1s">Avstraliya dollari <span class="tx" data-t="suzuvchi">erkin suzuvchi valyuta</span>: <span class="sx" data-s="fx">2021-yildagi 1,33 dan 2024-yilda 1,52 gacha</span> zaiflashdi — bu eksportchilar uchun foydali.</p>
+  <p class="src">Manba: Jahon banki, WDI — <a href="https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=AU" target="_blank" rel="noopener">kapitallashuv</a>, <a href="https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=AU" target="_blank" rel="noopener">valyuta kursi</a>, <a href="https://data.worldbank.org/indicator/FI.RES.TOTL.CD?locations=AU" target="_blank" rel="noopener">zaxiralar</a></p>
   <aside class="notes"><p>Avstraliya fond bozori juda katta: kapitallashuvi YaIMga deyarli teng. Avstraliya dollari erkin suzadi va 2024-yilda oʻrtacha 1,515 dollar edi. Xalqaro zaxiralar 60,4 milliard dollarni tashkil etdi.</p></aside>
 </section>
 
@@ -208,14 +217,14 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">05 · Global indekslar</span>
   <p class="A k abs" style="left:64px;top:104px;font-size:58px">Dunyo reytinglarida <span class="red">yuqori pogʻonada</span></p>
   <div class="ring" style="left:52px;top:224px;width:230px;height:230px"></div>
-  <div class="idx fx" style="left:82px;top:290px;--d:.3s;width:180px;text-align:center"><p class="A">0,958</p><p class="O">HDI · 7-oʻrin</p><small>2023 (HDR 2025)</small></div>
-  <div class="idx fx" style="left:350px;top:260px;--d:.5s"><span class="dash"><p class="A">16-oʻrin</p></span><p class="O">Global raqobatbardoshlik</p><small>78,7 ball · 2019, oxirgi nashr</small></div>
-  <div class="idx fx" style="left:650px;top:260px;--d:.7s"><span class="dash"><p class="A">14-oʻrin</p></span><p class="O">Biznes yuritish qulayligi</p><small>81,2 ball · 2020, oxirgi nashr</small></div>
-  <div class="idx fx" style="left:950px;top:260px;--d:.9s"><span class="dash"><p class="A">23-oʻrin</p></span><p class="O">Ekologik indeks (EPI)</p><small>63,0 ball · 2024</small></div>
-  <div class="idx fx" style="left:350px;top:450px;--d:1.1s"><span class="dash"><p class="A">96,1 %</p></span><p class="O">internet foydalanuvchilari</p><small>2024</small></div>
-  <div class="idx fx" style="left:650px;top:450px;--d:1.3s"><span class="dash"><p class="A">33,8</p></span><p class="O">Gini koeffitsienti</p><small>2020</small></div>
+  <div class="idx fx" style="left:82px;top:290px;--d:.3s;width:180px;text-align:center"><p class="A"><span class="sx" data-s="hdi">0,958</span></p><p class="O"><span class="tx" data-t="hdi">HDI</span> · <span class="sx" data-s="hdi">7-oʻrin</span></p><small>2023 (HDR 2025)</small></div>
+  <div class="idx fx" style="left:350px;top:260px;--d:.5s"><span class="dash"><p class="A"><span class="sx" data-s="gci">16-oʻrin</span></p></span><p class="O"><span class="tx" data-t="gci">Global raqobatbardoshlik</span></p><small>78,7 ball · 2019, oxirgi nashr</small></div>
+  <div class="idx fx" style="left:650px;top:260px;--d:.7s"><span class="dash"><p class="A"><span class="sx" data-s="db">14-oʻrin</span></p></span><p class="O"><span class="tx" data-t="db">Biznes yuritish qulayligi</span></p><small>81,2 ball · 2020, oxirgi nashr</small></div>
+  <div class="idx fx" style="left:950px;top:260px;--d:.9s"><span class="dash"><p class="A"><span class="sx" data-s="epi">23-oʻrin</span></p></span><p class="O"><span class="tx" data-t="epi">Ekologik indeks (EPI)</span></p><small>63,1 ball · 2024</small></div>
+  <div class="idx fx" style="left:350px;top:450px;--d:1.1s"><span class="dash"><p class="A"><span class="sx" data-s="net">96,1 %</span></p></span><p class="O">internet foydalanuvchilari</p><small>2024</small></div>
+  <div class="idx fx" style="left:650px;top:450px;--d:1.3s"><span class="dash"><p class="A"><span class="sx" data-s="gini">33,8</span></p></span><p class="O"><span class="tx" data-t="gini">Gini koeffitsienti</span></p><small>2020</small></div>
   <p class="small abs fx" style="left:950px;top:460px;width:270px;--d:1.5s">GCI va Doing Business endi nashr etilmaydi, shuning uchun ularning oxirgi natijalari keltirildi.</p>
-  <p class="src">Manba: UNDP HDR 2025; WEF GCR 2019; Jahon banki Doing Business 2020 va WDI; Yale EPI 2024</p>
+  <p class="src">Manba: <a href="https://hdr.undp.org/data-center/specific-country-data#/countries/AUS" target="_blank" rel="noopener">UNDP HDR 2025</a>; <a href="https://www3.weforum.org/docs/WEF_TheGlobalCompetitivenessReport2019.pdf" target="_blank" rel="noopener">WEF GCR 2019</a>; <a href="https://www.worldbank.org/content/dam/doingBusiness/country/a/australia/AUS.pdf" target="_blank" rel="noopener">Jahon banki Doing Business 2020</a> va <a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=AU" target="_blank" rel="noopener">WDI</a>; <a href="https://epi.yale.edu/country/2024/AUS" target="_blank" rel="noopener">Yale EPI 2024</a></p>
   <aside class="notes"><p>Inson taraqqiyoti indeksi boʻyicha Avstraliya 0,958 ball bilan dunyoda 7-oʻrinda. Ekologik samaradorlik boʻyicha 180 davlat ichida 23-oʻrin.</p><p>Global raqobatbardoshlik indeksi 2019-yildan, Doing Business esa 2020-yildan beri nashr etilmaydi; oxirgi natijalarga koʻra Avstraliya mos ravishda 16- va 14-oʻrinda edi.</p></aside>
 </section>
 
@@ -233,12 +242,12 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
 <!-- 14 -->
 <section class="slide">
   <span class="tag b abs fx" style="left:64px;top:60px;--d:.1s">06 · Aholi jon boshiga YaIM, 2024</span>
-  <p class="A abs fx" style="left:60px;top:100px;font-size:220px;line-height:.9;--d:.3s"><span data-count="19" data-dec="0">19</span>×</p>
-  <p class="O k abs" style="left:66px;top:310px;font-size:28px;--d:.6s">farq: <span>$64 610</span> va <span class="blue">$3 337</span></p>
-  <svg class="chart" data-chart="pc" viewBox="0 0 760 300" style="left:430px;top:110px;width:760px;height:300px"></svg>
+  <p class="A abs fx" style="left:60px;top:100px;font-size:220px;line-height:.9;--d:.3s"><span class="sx" data-s="ratio19"><span data-count="19" data-dec="0">19</span>×</span></p>
+  <p class="O k abs" style="left:66px;top:310px;font-size:28px;--d:.6s">farq: <span class="sx" data-s="gdppc">$64 610</span> va <span class="blue sx" data-s="uzpc">$3 337</span></p>
+  <svg class="chart" data-s="ch-pc" data-chart="pc" viewBox="0 0 760 300" style="left:430px;top:110px;width:760px;height:300px"></svg>
   <div class="leg fx" style="left:640px;top:430px;--d:.5s"><span><i style="background:#111"></i>Avstraliya</span><span><i style="background:var(--blue)"></i>Oʻzbekiston</span></div>
-  <p class="small abs fx" style="left:66px;top:480px;width:1100px;--d:1s">Oʻzbekistonda jon boshiga YaIM 2020–2024-yillarda <b>2 088 $ dan 3 337 $ ga</b> (+60 %) oʻsdi; Avstraliyada esa <b>51 983 $ dan 64 610 $ ga</b> (+24 %). Oʻsish surʼati Oʻzbekistonda yuqori, lekin mutlaq farq hali katta.</p>
-  <p class="src">Manba: Jahon banki, WDI</p>
+  <p class="small abs fx" style="left:66px;top:480px;width:1100px;--d:1s">Oʻzbekistonda jon boshiga YaIM 2020–2024-yillarda <b class="sx" data-s="uzpc">2 088 $ dan 3 337 $ ga</b> <span class="sx" data-s="uzpc">(+60 %)</span> oʻsdi; Avstraliyada esa <b class="sx" data-s="gdppc">51 983 $ dan 64 610 $ ga</b> <span class="sx" data-s="gdppc">(+24 %)</span>. Oʻsish surʼati Oʻzbekistonda yuqori, lekin mutlaq farq hali katta.</p>
+  <p class="src">Manba: <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=AU-UZ" target="_blank" rel="noopener">Jahon banki, WDI (jon boshiga YaIM, joriy AQSH $)</a></p>
   <aside class="notes"><p>Aholi jon boshiga YaIM boʻyicha Avstraliya Oʻzbekistondan qariyb 19 baravar oldinda. Ammo Oʻzbekistonda bu koʻrsatkich toʻrt yilda 60 foizga, Avstraliyada esa 24 foizga oshdi.</p></aside>
 </section>
 
@@ -247,8 +256,8 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
   <span class="tag b abs fx" style="left:64px;top:60px;--d:.1s">06 · YaIM real oʻsishi, %</span>
   <p class="A k abs" style="left:64px;top:104px;font-size:58px">Oʻsish surʼatida <span class="blue">Oʻzbekiston oldinda</span></p>
   <div class="leg fx" style="left:70px;top:200px;--d:.3s"><span><i style="background:#111"></i>Avstraliya</span><span><i style="background:var(--blue)"></i>Oʻzbekiston</span></div>
-  <svg class="chart" data-chart="growthCmp" viewBox="0 0 1140 380" style="left:60px;top:240px;width:1140px;height:380px"></svg>
-  <p class="src">Manba: Jahon banki, WDI</p>
+  <svg class="chart" data-s="ch-gc" data-chart="growthCmp" viewBox="0 0 1140 380" style="left:60px;top:240px;width:1140px;height:380px"></svg>
+  <p class="src">Manba: <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=AU-UZ" target="_blank" rel="noopener">Jahon banki, WDI (YaIM real oʻsishi)</a></p>
   <aside class="notes"><p>2020–2024-yillarda Oʻzbekiston iqtisodiyoti har yili 6–8 foiz oʻsdi, pandemiya yilida ham 1,6 foiz bilan musbat qoldi. Avstraliya — yetuk iqtisodiyot, uning oʻsishi 1–4 foiz atrofida.</p><p>Sababi: past bazadan oʻsish, islohotlar va investitsiyalar oqimi.</p></aside>
 </section>
 
@@ -257,18 +266,18 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
   <span class="tag r abs fx" style="left:64px;top:60px;--d:.1s">06 · Inflyatsiya, %</span>
   <p class="A k abs" style="left:64px;top:104px;font-size:58px">Narx barqarorligida <span class="red">Avstraliya oldinda</span></p>
   <div class="leg fx" style="left:70px;top:200px;--d:.3s"><span><i style="background:#111"></i>Avstraliya</span><span><i style="background:var(--blue)"></i>Oʻzbekiston</span></div>
-  <svg class="chart" data-chart="inflCmp" viewBox="0 0 1140 380" style="left:60px;top:240px;width:1140px;height:380px"></svg>
-  <p class="src">Manba: Jahon banki, WDI (yillik oʻrtacha CPI). Oʻzbekiston Statistika agentligi boʻyicha dekabr/dekabr: 2024 — 9,8 %</p>
+  <svg class="chart" data-s="ch-ic" data-chart="inflCmp" viewBox="0 0 1140 380" style="left:60px;top:240px;width:1140px;height:380px"></svg>
+  <p class="src">Manba: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=AU-UZ" target="_blank" rel="noopener">Jahon banki, WDI (yillik oʻrtacha CPI)</a>. <a href="https://stat.uz/img/talil-2024-jil-yanvar-dekabr-english-_p25689.pdf" target="_blank" rel="noopener">Oʻzbekiston Statistika agentligi</a> boʻyicha dekabr/dekabr: 2024 — <span class="sx" data-s="uzinfl">9,8 %</span></p>
   <aside class="notes"><p>Inflyatsiya boʻyicha manzara teskari: Avstraliyada u 2022-yildagi choʻqqidan keyin 3,2 foizgacha tushdi, Oʻzbekistonda esa 10 foiz atrofida qolmoqda — energiya narxlarini erkinlashtirish va kredit oʻsishi bunga sabab.</p></aside>
 </section>
 
 <!-- 17 -->
 <section class="slide">
   <span class="tag b abs fx" style="left:64px;top:60px;--d:.1s">06 · Boshqa koʻrsatkichlar, 2024</span>
-  <p class="A k abs" style="left:64px;top:104px;font-size:58px">Eksport, internet, HDI</p>
+  <p class="A k abs" style="left:64px;top:104px;font-size:58px">Eksport, internet, <span class="tx" data-t="hdi">HDI</span></p>
   <div class="leg fx" style="left:70px;top:196px;--d:.3s"><span><i style="background:#111"></i>Avstraliya</span><span><i style="background:var(--blue)"></i>Oʻzbekiston</span></div>
-  <svg class="chart" data-chart="cmpRows" viewBox="0 0 1100 380" style="left:70px;top:236px;width:1100px;height:380px"></svg>
-  <p class="src">Manba: Jahon banki, WDI; UNDP HDR 2025 (HDI: Avstraliya 7-oʻrin, Oʻzbekiston 107-oʻrin)</p>
+  <svg class="chart" data-s="ch-rows" data-chart="cmpRows" viewBox="0 0 1100 380" style="left:70px;top:236px;width:1100px;height:380px"></svg>
+  <p class="src">Manba: <a href="https://data.worldbank.org/indicator/NE.EXP.GNFS.CD?locations=AU-UZ" target="_blank" rel="noopener">Jahon banki, WDI</a>; <a href="https://hdr.undp.org/data-center/human-development-index" target="_blank" rel="noopener">UNDP HDR 2025</a> (HDI: Avstraliya <span class="sx" data-s="hdi">7-oʻrin</span>, Oʻzbekiston <span class="sx" data-s="hdiuz">107-oʻrin</span>)</p>
   <aside class="notes"><p>Eksport hajmi boʻyicha Avstraliya Oʻzbekistondan 16,5 baravar katta. Internetdan foydalanish darajasidagi farq esa juda kichik: 96 va 90 foiz.</p><p>Inson taraqqiyoti indeksi: Avstraliya 0,958 — «juda yuqori» toifa, 7-oʻrin; Oʻzbekiston 0,740 — «yuqori» toifa, 107-oʻrin.</p></aside>
 </section>
 
@@ -277,9 +286,9 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
   <span class="tag abs fx" style="left:64px;top:60px;--d:.1s">07 · Xulosa</span>
   <p class="A k abs" style="left:64px;top:104px;font-size:64px">Uch asosiy <span class="red">xulosa</span></p>
   <ol class="pts abs" style="left:66px;top:210px;width:1000px">
-    <li class="fl" style="--d:.3s"><b>1</b><span>Avstraliya pandemiyadan tez tiklandi: oʻsish 2022-yilda 4,3 % ga yetdi, ishsizlik 3,7 % gacha tushdi; ammo 2024-yilda yuqori stavkalar oʻsishni 1,4 % gacha sekinlashtirdi.</span></li>
-    <li class="fl" style="--d:.5s"><b>2</b><span>Kuch manbai — xomashyo eksporti va kuchli institutlar (AAA reyting, HDI boʻyicha 7-oʻrin); zaif tomoni — Xitoy talabiga va xomashyo narxlariga bogʻliqlik.</span></li>
-    <li class="fl" style="--d:.7s"><b>3</b><span>Oʻzbekiston oʻsish surʼatida oldinda (6–8 %), lekin daromad (19×), eksport (16,5×) va inflyatsiya boʻyicha farq katta. Saboq: resurs daromadini institutlar va inson kapitaliga aylantirish.</span></li>
+    <li class="fl" style="--d:.3s"><b>1</b><span>Avstraliya pandemiyadan tez tiklandi: oʻsish 2022-yilda <span class="sx" data-s="ch-growth">4,3 %</span> ga yetdi, ishsizlik <span class="sx" data-s="unemp">3,7 %</span> gacha tushdi; ammo 2024-yilda yuqori stavkalar oʻsishni <span class="sx" data-s="ch-growth">1,4 %</span> gacha sekinlashtirdi.</span></li>
+    <li class="fl" style="--d:.5s"><b>2</b><span>Kuch manbai — xomashyo eksporti va kuchli institutlar (<span class="sx" data-s="sp">AAA reyting</span>, <span class="sx" data-s="hdi">HDI boʻyicha 7-oʻrin</span>); zaif tomoni — <span class="sx" data-s="china">Xitoy talabiga</span> va xomashyo narxlariga bogʻliqlik.</span></li>
+    <li class="fl" style="--d:.7s"><b>3</b><span>Oʻzbekiston oʻsish surʼatida oldinda (<span class="sx" data-s="ch-gc">6–8 %</span>), lekin daromad (<span class="sx" data-s="ratio19">19×</span>), eksport (<span class="sx" data-s="exp165">16,5×</span>) va <span class="sx" data-s="ch-ic">inflyatsiya</span> boʻyicha farq katta. Saboq: resurs daromadini institutlar va inson kapitaliga aylantirish.</span></li>
   </ol>
   <aside class="notes"><p>Xulosa qilib aytganda: Avstraliya — yuqori daromadli, barqaror va ochiq iqtisodiyot. Uning kuchi xomashyo va kuchli institutlarda, zaif tomoni esa tashqi talabga bogʻliqlikda.</p><p>Oʻzbekiston tez oʻsmoqda, Avstraliya tajribasidan asosiy saboq — tabiiy resurslardan olingan daromadni institutlar, ochiq savdo va inson kapitaliga sarmoya bilan birlashtirish.</p></aside>
 </section>
@@ -305,16 +314,16 @@ transform:perspective(260px) rotateX(10deg) rotateY(-12deg)}
   <p class="A k abs" style="left:64px;top:70px;font-size:80px">Eʼtiboringiz uchun <span class="red">rahmat!</span></p>
   <p class="O abs fx" style="left:68px;top:186px;font-size:18px;color:#555;--d:.3s">Foydalanilgan manbalar</p>
   <ol class="refs abs fx" style="left:68px;right:68px;top:226px;--d:.5s">
-    <li>Jahon banki — World Development Indicators, data.worldbank.org (yangilangan 11.11.2026).</li>
-    <li>XVF — World Economic Outlook: General government gross debt for Australia, fred.stlouisfed.org/series/GGGDTAAUA188N.</li>
-    <li>DFAT — Australia's goods and services by top 15 partners, dfat.gov.au; ABS — International Trade: Supplementary Information, abs.gov.au.</li>
-    <li>Avstraliya Gʻaznachiligi, ministers.treasury.gov.au — S&amp;P (06.08.2026), Moodyʼs (18.08.2026), Fitch (09.10.2026).</li>
-    <li>UNDP — Human Development Report 2025, hdr.undp.org; kun.uz, 15.05.2025 (Oʻzbekiston HDI).</li>
-    <li>WEF — Global Competitiveness Report 2019, weforum.org.</li>
-    <li>Jahon banki — Doing Business 2020, Australia economy profile.</li>
-    <li>Yale — Environmental Performance Index 2024, epi.yale.edu.</li>
-    <li>Geoscience Australia — Area of Australia: States and Territories, ga.gov.au.</li>
-    <li>Oʻzbekiston Statistika agentligi, gazeta.uz (03.01.2025) — inflyatsiya, 2024.</li>
+    <li>Jahon banki — World Development Indicators, <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener">data.worldbank.org</a> (yangilangan 11.11.2026).</li>
+    <li>XVF — World Economic Outlook, General government gross debt (GGXWDG_NGDP), <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/AUS" target="_blank" rel="noopener">imf.org/external/datamapper</a>.</li>
+    <li>ABS — International Trade: Supplementary Information, Calendar Year 2024, <a href="https://www.abs.gov.au/statistics/economy/international-trade/international-trade-supplementary-information-calendar-year/2024" target="_blank" rel="noopener">abs.gov.au</a>; DFAT — <a href="https://www.dfat.gov.au/geo/china/china-country-brief" target="_blank" rel="noopener">China country brief</a>, <a href="https://www.dfat.gov.au/sites/default/files/australias-goods-and-services-by-top-25-exports-2024.pdf.pdf" target="_blank" rel="noopener">top 25 exports 2024</a>.</li>
+    <li>Avstraliya Gʻaznachiligi, ministers.treasury.gov.au — <a href="https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/sp-global-reaffirms-aaa-credit-rating" target="_blank" rel="noopener">S&amp;P (06.08.2026)</a>, <a href="https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/moodys-reaffirms-aaa-credit-rating" target="_blank" rel="noopener">Moodyʼs (18.08.2026)</a>, <a href="https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/another-ratings-agency-affirms-australias-aaa-credit" target="_blank" rel="noopener">Fitch (09.10.2026)</a>; <a href="https://www.rba.gov.au/statistics/cash-rate/" target="_blank" rel="noopener">RBA — cash rate</a>.</li>
+    <li>UNDP — Human Development Report 2025, <a href="https://hdr.undp.org/data-center/human-development-index" target="_blank" rel="noopener">hdr.undp.org</a>; <a href="https://kun.uz/en/news/2025/05/15/uzbekistan-ranks-107th-in-human-development-index" target="_blank" rel="noopener">kun.uz, 15.05.2025</a> (Oʻzbekiston HDI).</li>
+    <li>WEF — Global Competitiveness Report 2019, <a href="https://www3.weforum.org/docs/WEF_TheGlobalCompetitivenessReport2019.pdf" target="_blank" rel="noopener">weforum.org</a>.</li>
+    <li>Jahon banki — Doing Business 2020, <a href="https://www.worldbank.org/content/dam/doingBusiness/country/a/australia/AUS.pdf" target="_blank" rel="noopener">Australia economy profile</a>.</li>
+    <li>Yale — Environmental Performance Index 2024, <a href="https://epi.yale.edu/country/2024/AUS" target="_blank" rel="noopener">epi.yale.edu</a>.</li>
+    <li>Geoscience Australia — Areas of Australia, <a href="https://www.ga.gov.au/scientific-topics/national-location-information/geography/areas-of-australia" target="_blank" rel="noopener">ga.gov.au</a>.</li>
+    <li>Oʻzbekiston Statistika agentligi, <a href="https://stat.uz/img/talil-2024-jil-yanvar-dekabr-english-_p25689.pdf" target="_blank" rel="noopener">stat.uz</a>; <a href="https://gazeta.uz/en/2025/01/03/inflation" target="_blank" rel="noopener">gazeta.uz (03.01.2025)</a> — inflyatsiya, 2024.</li>
   </ol>
   <aside class="notes"><p>Eʼtiboringiz uchun rahmat. Barcha raqamlar rasmiy manbalardan olingan, roʻyxati ekranda. Savollaringizga javob berishga tayyorman.</p></aside>
 </section>
@@ -325,7 +334,7 @@ window.CHARTS = {
   gdp:      { type: 'bars', cats: ['2020','2021','2022','2023','2024'], series: [{ name: 'YaIM', color: '#111', vals: [1333.3, 1560.6, 1695.6, 1734.5, 1757.0] }], dec: 0 },
   growth:   { type: 'lines', cats: ['2020','2021','2022','2023','2024'], series: [{ name: 'Oʻsish', color: '#D62839', vals: [-0.1, 2.0, 4.3, 3.6, 1.4] }], min: -2, max: 6, ticks: 4, suf: '%' },
   inflUnemp:{ type: 'lines', cats: ['2020','2021','2022','2023','2024'], series: [{ name: 'Inflyatsiya', color: '#D62839', vals: [0.8, 2.9, 6.6, 5.6, 3.2] }, { name: 'Ishsizlik', color: '#111', vals: [6.4, 5.0, 3.7, 3.7, 3.9], below: true }], min: 0, max: 8, ticks: 4, suf: '%' },
-  debt:     { type: 'bars', cats: ['2020','2021','2022','2023','2024'], series: [{ name: 'Qarz', color: '#111', vals: [57.1, 55.5, 50.2, 49.0, 49.8] }], dec: 1 },
+  debt:     { type: 'bars', cats: ['2020','2021','2022','2023','2024'], series: [{ name: 'Qarz', color: '#111', vals: [56.9, 55.4, 50.0, 49.4, 50.9] }], dec: 1 },
   trade:    { type: 'bars', cats: ['2020','2021','2022','2023','2024'], series: [{ name: 'Eksport', color: '#111', vals: [319.2, 343.4, 431.7, 463.1, 432.6] }, { name: 'Import', color: '#a9a9a5', vals: [274.2, 284.0, 343.1, 387.5, 395.7] }], dec: 0 },
   fdi:      { type: 'bars', cats: ['2020','2021','2022','2023','2024'], series: [{ name: 'TXI', color: '#D62839', vals: [18.0, 31.4, 68.7, 35.3, 54.0] }], dec: 1 },
   pc:       { type: 'hbars', rows: [{ name: '2020', a: 51983, b: 2088, pre: '$' }, { name: '2024', a: 64610, b: 3337, pre: '$' }], A: { color: '#111' }, B: { color: '#2B50D8' } },
@@ -335,5 +344,6 @@ window.CHARTS = {
 };
 </script>
 <script src="gl.js"></script>
+<script src="gl-src.js"></script>
 </body>
 </html>
